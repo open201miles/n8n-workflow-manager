@@ -73,8 +73,8 @@ class TestMetadataAndDocumentation(unittest.TestCase):
     def test_readme_ecosystem_matrix(self):
         """Verify sibling ecosystem tools matrix in both README files."""
         for readme, lang in [(self.readme_en, "EN"), (self.readme_de, "DE")]:
-            self.assertIn("ellmos-ai/n8n-manager-mcp", readme, f"MCP pairing missing in {lang}")
-            self.assertIn("ellmos-ai/ellmos-stack", readme, f"Stack pairing missing in {lang}")
+            self.assertIn("open201miles/n8n-manager-mcp", readme, f"MCP pairing missing in {lang}")
+            self.assertIn("open201miles/201miles-stack", readme, f"Stack pairing missing in {lang}")
             self.assertIn("open-bricks/open-bricks", readme, f"Umbrella pairing missing in {lang}")
 
     def test_security_policy_contract(self):
@@ -82,7 +82,7 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn("0.2.x", self.security_text)
         self.assertIn("48 hours", self.security_text)
         self.assertIn("5 business days", self.security_text)
-        advisory_url = "https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new"
+        advisory_url = "https://github.com/open201miles/n8n-workflow-manager/security/advisories/new"
         self.assertEqual(self.security_text.count(advisory_url), 2)
         for address in (
             "security@open-bricks.org",
@@ -108,7 +108,7 @@ class TestMetadataAndDocumentation(unittest.TestCase):
 
     def test_pep621_packaging_compliance(self):
         """Verify PEP 621 metadata, OS classifiers, and pytest configuration in pyproject.toml."""
-        self.assertIn('Changelog = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/CHANGELOG.md"', self.pyproject_text)
+        self.assertIn('Changelog = "https://github.com/open201miles/n8n-workflow-manager/blob/main/CHANGELOG.md"', self.pyproject_text)
         self.assertIn('"Third-Party Licenses"', self.pyproject_text)
         self.assertIn('"Operating System :: Microsoft :: Windows"', self.pyproject_text)
         self.assertIn('"Operating System :: POSIX :: Linux"', self.pyproject_text)

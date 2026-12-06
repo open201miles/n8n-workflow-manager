@@ -25,7 +25,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **AI Agent & LLM Context**: Machine-readable specification and RAG search phrases are indexed in [`llms.txt`](llms.txt). Pairs with [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) for autonomous AI workflow operations with decision tracking. Mutations record a non-empty decision rationale, but this is not a human-approval step: some create, build, import, template, and pull paths provide defaults, while update, rollback, delete, and push require a non-empty caller value.
+> **AI Agent & LLM Context**: Machine-readable specification and RAG search phrases are indexed in [`llms.txt`](llms.txt). Pairs with [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) for autonomous AI workflow operations with decision tracking. Mutations record a non-empty decision rationale, but this is not a human-approval step: some create, build, import, template, and pull paths provide defaults, while update, rollback, delete, and push require a non-empty caller value.
 
 ## Navigation
 
@@ -200,7 +200,7 @@ Binding the manager to loopback does not prevent outbound connections to a confi
 ## Install and start
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -210,7 +210,7 @@ Open <http://127.0.0.1:8100>. Interactive API documentation is at
 For development:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -329,7 +329,7 @@ the generated n8n listener directly to the internet.
 ## Manager + MCP pairing
 
 `n8n-workflow-manager` and
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) are designed as
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) are designed as
 a pair: the MCP server is the AI action layer, while this project is the human
 state-and-history layer with visual review, per-workflow decisions, versions,
 and rollback. A client can read `/api/workflows/{id}/history` before a mutation. Some paths provide a default rationale; update, rollback, delete, and push require a non-empty caller decision. Decision records document intent and do not certify human approval.
@@ -338,7 +338,7 @@ The authoritative decision log lives here and is client-independent, so the
 same review trail can cover the MCP server, `curl`, the CLI, or the web UI.
 
 If you are running n8n as part of a self-hosted stack rather than standalone,
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) brings up n8n together
+[ellmos-stack](https://github.com/open201miles/201miles-stack) brings up n8n together
 with Ollama and a document index via Docker Compose; this manager then connects
 to that instance like to any other n8n server.
 Conversational context can additionally come from a pull-based history index
@@ -353,12 +353,12 @@ such as [ctx](https://github.com/ctxrs/ctx) (Apache-2.0).
 
 | Repository | Purpose | Integration |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | MCP Server for n8n workflow management | Autonomous AI agent action layer with decision audit |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | All-in-one local AI & automation stack | Runs n8n, Ollama, and KnowledgeDigest via Docker Compose |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | Central knowledge base & memory MCP | Cross-session agent memory and coordination |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Multi-agent registry and tool orchestration | Dynamic tool bundling and routing |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | MCP Server for n8n workflow management | Autonomous AI agent action layer with decision audit |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | All-in-one local AI & automation stack | Runs n8n, Ollama, and KnowledgeDigest via Docker Compose |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | Central knowledge base & memory MCP | Cross-session agent memory and coordination |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | Multi-agent registry and tool orchestration | Dynamic tool bundling and routing |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | Central automation health & task supervisor | System-level health orchestration and watchdog |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | Deterministic CLI session recorder & replay engine | Interactive terminal auditing and session verification |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | Deterministic CLI session recorder & replay engine | Interactive terminal auditing and session verification |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Umbrella open-source organization | Shared standards, security guidelines, and governance |
 
 ---

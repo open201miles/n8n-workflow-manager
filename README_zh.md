@@ -24,7 +24,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **AI 智能体与 LLM 上下文**：机器可读规范和 RAG 搜索短语已收录在 [`llms.txt`](llms.txt) 中。与 [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) 配合，可在记录决策的同时自主操作 AI 工作流。每次变更都会记录非空的决策理由，但这不构成人工审批：部分创建、构建、导入、模板和拉取路径会提供默认理由，而更新、回滚、删除和推送要求调用方提供非空值。
+> **AI 智能体与 LLM 上下文**：机器可读规范和 RAG 搜索短语已收录在 [`llms.txt`](llms.txt) 中。与 [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) 配合，可在记录决策的同时自主操作 AI 工作流。每次变更都会记录非空的决策理由，但这不构成人工审批：部分创建、构建、导入、模板和拉取路径会提供默认理由，而更新、回滚、删除和推送要求调用方提供非空值。
 
 ## 导航
 
@@ -198,7 +198,7 @@ n8n Workflow Manager 面向技术团队、运维人员和 AI 智能体，帮助�
 ## 安装与启动
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -208,7 +208,7 @@ n8n-manager serve
 开发环境：
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -319,12 +319,12 @@ SSH 使用批处理模式，并设置 `StrictHostKeyChecking=accept-new`。若�
 ## Manager 与 MCP 配合使用
 
 `n8n-workflow-manager` 与
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) 配套设计：MCP 服务器是 AI 操作层，本项目则作为面向人的状态与历史记录层，提供可视化审查、逐工作流决策记录、版本和回滚功能。客户端可在变更前读取 `/api/workflows/{id}/history`。部分路径会提供默认理由；更新、回滚、删除和推送要求调用方提供非空决策理由。决策记录用于记载意图，不代表人工审批。
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) 配套设计：MCP 服务器是 AI 操作层，本项目则作为面向人的状态与历史记录层，提供可视化审查、逐工作流决策记录、版本和回滚功能。客户端可在变更前读取 `/api/workflows/{id}/history`。部分路径会提供默认理由；更新、回滚、删除和推送要求调用方提供非空决策理由。决策记录用于记载意图，不代表人工审批。
 
 权威决策日志存储在本项目中，与客户端无关，因此同一条审查记录可涵盖 MCP 服务器、`curl`、CLI 或 Web UI。
 
 如果你在自托管堆栈中运行 n8n，而非单独运行，
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) 可通过 Docker Compose 同时启动 n8n、Ollama 和文档索引；本管理器随后会像连接其他 n8n 服务器一样连接该实例。
+[ellmos-stack](https://github.com/open201miles/201miles-stack) 可通过 Docker Compose 同时启动 n8n、Ollama 和文档索引；本管理器随后会像连接其他 n8n 服务器一样连接该实例。
 对话上下文还可以来自基于拉取的历史索引，例如 [ctx](https://github.com/ctxrs/ctx)（Apache-2.0）。
 
 ---
@@ -336,12 +336,12 @@ SSH 使用批处理模式，并设置 `StrictHostKeyChecking=accept-new`。若�
 
 | 代码库 | 用途 | 集成方式 |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | 用于管理 n8n 工作流的 MCP 服务器 | 带决策审计的自主 AI 智能体操作层 |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | 一体化本地 AI 与自动化堆栈 | 通过 Docker Compose 运行 n8n、Ollama 和 KnowledgeDigest |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | 中央知识库与记忆 MCP | 跨会话智能体记忆与协调 |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | 多智能体注册表与工具编排 | 动态工具打包与路由 |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | 用于管理 n8n 工作流的 MCP 服务器 | 带决策审计的自主 AI 智能体操作层 |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | 一体化本地 AI 与自动化堆栈 | 通过 Docker Compose 运行 n8n、Ollama 和 KnowledgeDigest |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | 中央知识库与记忆 MCP | 跨会话智能体记忆与协调 |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | 多智能体注册表与工具编排 | 动态工具打包与路由 |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | 自动化健康状态与任务中央监督器 | 系统级健康状态编排与看门狗 |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | 确定性的 CLI 会话记录与回放引擎 | 交互式终端审计与会话验证 |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | 确定性的 CLI 会话记录与回放引擎 | 交互式终端审计与会话验证 |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | 开源组织总入口 | 共享标准、安全指南与治理 |
 
 ---

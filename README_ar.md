@@ -24,7 +24,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **سياق وكلاء الذكاء الاصطناعي والنماذج اللغوية الكبيرة**: تُفهرس المواصفة القابلة للقراءة آلياً وعبارات البحث لاستخدام RAG في [`llms.txt`](llms.txt). ويتكامل هذا المشروع مع [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) لتنفيذ عمليات مستقلة على تدفقات عمل الذكاء الاصطناعي مع تتبع القرارات. تسجل التعديلات مبرراً غير فارغ للقرار، لكن هذا لا يشكل خطوة موافقة بشرية: بعض مسارات create وbuild وimport وtemplate وpull توفر قيماً افتراضية، بينما تتطلب مسارات update وrollback وdelete وpush قيمة غير فارغة من المستدعي.
+> **سياق وكلاء الذكاء الاصطناعي والنماذج اللغوية الكبيرة**: تُفهرس المواصفة القابلة للقراءة آلياً وعبارات البحث لاستخدام RAG في [`llms.txt`](llms.txt). ويتكامل هذا المشروع مع [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) لتنفيذ عمليات مستقلة على تدفقات عمل الذكاء الاصطناعي مع تتبع القرارات. تسجل التعديلات مبرراً غير فارغ للقرار، لكن هذا لا يشكل خطوة موافقة بشرية: بعض مسارات create وbuild وimport وtemplate وpull توفر قيماً افتراضية، بينما تتطلب مسارات update وrollback وdelete وpush قيمة غير فارغة من المستدعي.
 
 ## التنقل
 
@@ -199,7 +199,7 @@ sequenceDiagram
 ## التثبيت والتشغيل
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -209,7 +209,7 @@ n8n-manager serve
 للتطوير:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -328,7 +328,7 @@ n8n-manager setup --host your-server --user deploy --ssh-key ~/.ssh/id_ed25519
 ## اقتران المدير بخادم MCP
 
 صُمم `n8n-workflow-manager` و
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) ليعملا
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) ليعملا
 كزوج: خادم MCP هو طبقة تنفيذ إجراءات الذكاء الاصطناعي، بينما يوفر هذا
 المشروع طبقة الحالة والسجل للبشر، مع المراجعة المرئية والقرارات لكل تدفق
 عمل والإصدارات والتراجع. يمكن للعميل قراءة `/api/workflows/{id}/history`
@@ -340,7 +340,7 @@ n8n-manager setup --host your-server --user deploy --ssh-key ~/.ssh/id_ed25519
 المراجعة نفسه خادم MCP أو `curl` أو CLI أو واجهة الويب.
 
 إذا كنت تشغّل n8n ضمن مجموعة مستضافة ذاتياً بدلاً من تشغيله مستقلاً،
-فإن [ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) يشغّل n8n
+فإن [ellmos-stack](https://github.com/open201miles/201miles-stack) يشغّل n8n
 مع Ollama وفهرس للمستندات عبر Docker Compose؛ ثم يتصل هذا المدير بذلك
 المثيل كما يتصل بأي خادم n8n آخر.
 ويمكن أيضاً جلب السياق الحواري من فهرس تاريخ يعتمد على السحب، مثل
@@ -356,12 +356,12 @@ n8n-manager setup --host your-server --user deploy --ssh-key ~/.ssh/id_ed25519
 
 | المستودع | الغرض | التكامل |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | خادم MCP لإدارة تدفقات عمل n8n | طبقة تنفيذ إجراءات مستقلة لوكلاء الذكاء الاصطناعي مع تدقيق القرارات |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | مجموعة محلية متكاملة للذكاء الاصطناعي والأتمتة | تشغيل n8n وOllama وKnowledgeDigest عبر Docker Compose |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | قاعدة معرفة مركزية وذاكرة عبر MCP | ذاكرة الوكلاء وتنسيق العمل بين الجلسات |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | سجل متعدد الوكلاء وتنسيق الأدوات | تجميع الأدوات وتوجيهها ديناميكياً |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | خادم MCP لإدارة تدفقات عمل n8n | طبقة تنفيذ إجراءات مستقلة لوكلاء الذكاء الاصطناعي مع تدقيق القرارات |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | مجموعة محلية متكاملة للذكاء الاصطناعي والأتمتة | تشغيل n8n وOllama وKnowledgeDigest عبر Docker Compose |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | قاعدة معرفة مركزية وذاكرة عبر MCP | ذاكرة الوكلاء وتنسيق العمل بين الجلسات |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | سجل متعدد الوكلاء وتنسيق الأدوات | تجميع الأدوات وتوجيهها ديناميكياً |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | مشرف مركزي لصحة الأتمتة والمهام | تنسيق صحة النظام ومراقبته |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | مسجل حتمي لجلسات CLI ومحرك لإعادة تشغيلها | تدقيق الطرفية التفاعلية والتحقق من الجلسات |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | مسجل حتمي لجلسات CLI ومحرك لإعادة تشغيلها | تدقيق الطرفية التفاعلية والتحقق من الجلسات |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | منظمة جامعة للمشاريع مفتوحة المصدر | معايير مشتركة وإرشادات أمنية وحوكمة |
 
 ---
