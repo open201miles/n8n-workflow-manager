@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [Unreleased] - 2026-11-23
 
 - **Repository Hygiene, CI, PEP 621/639 & P-022 Governance (Pfad A, 2026-11-23)**:
   - Untracked `MARKETING-LOG.txt` via `git rm --cached` and hardened `.gitignore` with `MARKETING-LOG.txt`, `.pytest_temp/`, `.pytest_tmp*/`, `TASKPLAN_*.md`, and multi-host assistant/cache ignores.
@@ -8,7 +8,7 @@
   - Standardized `pyproject.toml` with PEP 639 `license-files`, `Contributing`/`Code of Conduct` URLs, `--strict-markers`, `xfail_strict = true`, `asyncio_default_fixture_loop_scope = "function"`, and `norecursedirs` (without relative `--basetemp`).
   - Hardened `.github/workflows/tests.yml` with `python -m pip check` and updated `MANIFEST.in`, `llms.txt`, `README*.md` test counts, and contract tests in `tests/test_metadata.py`.
 
-## [Unreleased] - 2026-09-18
+### Prior Unreleased Notes (2026-09-18)
 
 - Arabic, Bengali, and Portuguese documentation (2026-11-02): complete guides, reciprocal navigation, discovery index, and source-distribution inclusion across eleven languages. Runtime and version unchanged.
 
@@ -55,7 +55,7 @@
   - Added Sibling Tools & Ecosystem cross-linking matrix (`n8n-manager-mcp`, `ellmos-stack`, `ellmos-homebase-mcp`, `ellmos-controlcenter-mcp`, `open-bricks`).
   - Added local repository `MARKETING-LOG.txt` documenting discoverability audit and strategic recommendations.
 - **Enterprise Security Policy Hardening**:
-  - Upgraded `SECURITY.md` to bilingual standard (EN/DE) with supported versions table (`0.2.x`), binding 48-hour response SLA, 5-business-day triage commitment, and official umbrella disclosure contacts (`security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`).
+  - Upgraded `SECURITY.md` to bilingual standard (EN/DE) with supported versions table (`0.2.x`), binding 48-hour response SLA, 5-business-day triage commitment, and a private disclosure procedure.
 - **CI/CD & Supply Chain Hardening**:
   - Added workflow concurrency with `cancel-in-progress: true` in `.github/workflows/tests.yml`.
   - Hardened `.gitignore` against multi-host synchronization conflicts, multi-agent lock files, and packaging/linter caches.

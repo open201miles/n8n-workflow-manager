@@ -25,7 +25,7 @@
 [![Готовность к LLM](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **Контекст для ИИ-агентов и LLM**: машиночитаемая спецификация и поисковые фразы для RAG собраны в [`llms.txt`](llms.txt). Для автономных операций ИИ с рабочими процессами и фиксацией решений этот проект дополняет [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp). При изменениях записывается непустое обоснование решения, но это не этап одобрения человеком: для некоторых операций создания, сборки, импорта, применения шаблона и загрузки данных используется значение по умолчанию, а обновление, откат, удаление и отправка требуют непустого значения от вызывающей стороны.
+> **Контекст для ИИ-агентов и LLM**: машиночитаемая спецификация и поисковые фразы для RAG собраны в [`llms.txt`](llms.txt). Для автономных операций ИИ с рабочими процессами и фиксацией решений этот проект дополняет [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp). При изменениях записывается непустое обоснование решения, но это не этап одобрения человеком: для некоторых операций создания, сборки, импорта, применения шаблона и загрузки данных используется значение по умолчанию, а обновление, откат, удаление и отправка требуют непустого значения от вызывающей стороны.
 
 ## Навигация
 
@@ -202,7 +202,7 @@ n8n Workflow Manager предназначен для технических ко
 ## Установка и запуск
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -213,7 +213,7 @@ n8n-manager serve
 Для разработки:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -338,7 +338,7 @@ SSH работает в пакетном режиме с `StrictHostKeyChecking=
 ## Совместная работа Manager и MCP
 
 `n8n-workflow-manager` и
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) задуманы как
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) задуманы как
 пара: MCP-сервер служит слоем действий ИИ, а этот проект — слоем состояния и
 истории для человека, обеспечивающим визуальную проверку, фиксацию решений для
 каждого рабочего процесса, версии и откат. Перед изменением клиент может прочитать
@@ -348,7 +348,7 @@ SSH работает в пакетном режиме с `StrictHostKeyChecking=
 и та же история проверок может охватывать MCP-сервер, `curl`, CLI или веб-интерфейс.
 
 Если n8n работает в составе самостоятельно размещённого стека, а не отдельно,
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) запускает n8n вместе
+[ellmos-stack](https://github.com/open201miles/201miles-stack) запускает n8n вместе
 с Ollama и индексом документов через Docker Compose; этот менеджер подключается
 к такому экземпляру как к любому другому серверу n8n.
 Контекст диалога можно также получать из индекса истории с выборочной загрузкой,
@@ -364,12 +364,12 @@ SSH работает в пакетном режиме с `StrictHostKeyChecking=
 
 | Репозиторий | Назначение | Интеграция |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | MCP-сервер для управления рабочими процессами n8n | Слой действий автономных ИИ-агентов с аудитом решений |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | Универсальный локальный стек ИИ и автоматизации | Запускает n8n, Ollama и KnowledgeDigest через Docker Compose |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | Централизованная база знаний и MCP-память | Межсессионная память и координация агентов |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Реестр нескольких агентов и оркестрация инструментов | Динамическая комплектация и маршрутизация инструментов |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | MCP-сервер для управления рабочими процессами n8n | Слой действий автономных ИИ-агентов с аудитом решений |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | Универсальный локальный стек ИИ и автоматизации | Запускает n8n, Ollama и KnowledgeDigest через Docker Compose |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | Централизованная база знаний и MCP-память | Межсессионная память и координация агентов |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | Реестр нескольких агентов и оркестрация инструментов | Динамическая комплектация и маршрутизация инструментов |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | Центральный мониторинг состояния автоматизации и диспетчер задач | Оркестрация системного контроля состояния и watchdog |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | Детерминированная запись и повтор CLI-сеансов | Аудит интерактивного терминала и проверка сеансов |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | Детерминированная запись и повтор CLI-сеансов | Аудит интерактивного терминала и проверка сеансов |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Организация открытого исходного кода, объединяющая проекты | Общие стандарты, рекомендации по безопасности и управление |
 
 ---

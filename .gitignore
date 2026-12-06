@@ -7,6 +7,7 @@ MARKETING-LOG.txt
 LOCK*.txt
 _after-care/
 TASKPLAN_*.md
+/MARKETING-LOG.txt
 
 __pycache__/
 *.py[cod]
@@ -77,3 +78,6 @@ wheelhouse/
 *.bak
 *~
 *.log
+
+# Local planning notes
+/TODO.md

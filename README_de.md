@@ -26,7 +26,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **KI-Agenten & LLM-Kontext**: Maschinenlesbare Spezifikationen und RAG-Suchphrasen sind in [`llms.txt`](llms.txt) (Kompatibilitätsverweis: [`llm.txt`](llm.txt)) sowie als direkt ausführbarer Produkt-Skill in [`SKILL.md`](SKILL.md) indiziert. Ergänzt sich ideal mit [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) für autonome KI-Workflow-Steuerung mit Entscheidungsverfolgung. Änderungen protokollieren eine nicht leere Entscheidungsbegründung, sind aber keine menschliche Freigabe: Für Erstellen, Build, Import, Vorlagen und Pull gibt es Standardwerte; Update, Rollback, Delete und Push verlangen einen nicht leeren Eingabewert.
+> **KI-Agenten & LLM-Kontext**: Maschinenlesbare Spezifikationen und RAG-Suchphrasen sind in [`llms.txt`](llms.txt) (Kompatibilitätsverweis: [`llm.txt`](llm.txt)) sowie als direkt ausführbarer Produkt-Skill in [`SKILL.md`](SKILL.md) indiziert. Ergänzt sich ideal mit [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) für autonome KI-Workflow-Steuerung mit Entscheidungsverfolgung. Änderungen protokollieren eine nicht leere Entscheidungsbegründung, sind aber keine menschliche Freigabe: Für Erstellen, Build, Import, Vorlagen und Pull gibt es Standardwerte; Update, Rollback, Delete und Push verlangen einen nicht leeren Eingabewert.
 
 ## Navigation
 
@@ -201,7 +201,7 @@ Die Loopback-Bindung des Managers verhindert keine ausgehenden Verbindungen zu e
 ## Installation und Start
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -211,7 +211,7 @@ n8n-manager serve
 Für die Entwicklung:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -330,7 +330,7 @@ SSH nutzt Batch-Modus und `StrictHostKeyChecking=accept-new`. Für einen
 ## Manager + MCP als Paar
 
 `n8n-workflow-manager` und
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) sind als Paar
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) sind als Paar
 gedacht: Der MCP-Server bildet die KI-Aktionsschicht; dieses Projekt ist die
 Zustands- und Verlaufsschicht für Menschen mit visueller Prüfung,
 Entscheidungsprotokoll, Versionen und Rollback. Ein Client kann vor einer Änderung die Historie unter `/api/workflows/{id}/history` lesen. Einige Wege setzen eine Standardbegründung; Update, Rollback, Delete und Push verlangen eine nicht leere Begründung des Aufrufers. Entscheidungszeilen protokollieren Absicht und bestätigen keine menschliche Freigabe.
@@ -341,7 +341,7 @@ Konversationskontext kann aus einem pull-basierten Verlaufsindex wie
 [ctx](https://github.com/ctxrs/ctx) (Apache-2.0) stammen.
 
 Wer n8n nicht einzeln, sondern als Teil eines selbst gehosteten Stacks betreibt:
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) startet n8n zusammen mit
+[ellmos-stack](https://github.com/open201miles/201miles-stack) startet n8n zusammen mit
 Ollama und einer Dokumentensuche über Docker Compose; dieser Manager verbindet
 sich anschließend wie mit jedem anderen n8n-Server.
 
@@ -354,12 +354,12 @@ sich anschließend wie mit jedem anderen n8n-Server.
 
 | Repository | Zweck | Integration |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | MCP-Server für n8n-Workflow-Steuerung | Autonome KI-Aktionsschicht mit Entscheidungsprotokoll |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | Lokaler KI- & Automations-Stack | Betreibt n8n, Ollama und KnowledgeDigest per Docker Compose |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | Zentrales Wissens- & Gedächtnis-MCP | Sitzungsübergreifendes Gedächtnis und Agentenkoordination |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Multi-Agenten-Registry & Tool-Orchestrierung | Dynamische Werkzeugbündelung und Routing |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | MCP-Server für n8n-Workflow-Steuerung | Autonome KI-Aktionsschicht mit Entscheidungsprotokoll |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | Lokaler KI- & Automations-Stack | Betreibt n8n, Ollama und KnowledgeDigest per Docker Compose |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | Zentrales Wissens- & Gedächtnis-MCP | Sitzungsübergreifendes Gedächtnis und Agentenkoordination |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | Multi-Agenten-Registry & Tool-Orchestrierung | Dynamische Werkzeugbündelung und Routing |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | Zentrale Automations- & Task-Überwachung | Systemweite Health-Orchestrierung und Watchdog |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | Deterministischer CLI-Session-Recorder & Replay-Engine | Interaktives Terminal-Audit und Sitzungsverifikation |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | Deterministischer CLI-Session-Recorder & Replay-Engine | Interaktives Terminal-Audit und Sitzungsverifikation |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Dachorganisation für Open-Source-Software | Gemeinsame Standards, Sicherheitsrichtlinien und Governance |
 
 ---

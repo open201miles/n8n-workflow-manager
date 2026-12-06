@@ -25,7 +25,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **Contexte pour les agents IA et les LLM** : la spécification lisible par machine et les expressions de recherche pour le RAG sont indexées dans [`llms.txt`](llms.txt). Ce projet s’associe à [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) pour permettre aux agents IA d’effectuer des opérations autonomes sur les workflows avec suivi des décisions. Les mutations enregistrent un motif de décision non vide, mais cela ne vaut pas approbation humaine : certaines opérations de création, de construction, d’importation, d’utilisation de modèles et de récupération (pull) appliquent une valeur par défaut, tandis que les opérations de mise à jour, de retour arrière (rollback), de suppression et d’envoi (push) exigent une valeur non vide fournie par l’appelant.
+> **Contexte pour les agents IA et les LLM** : la spécification lisible par machine et les expressions de recherche pour le RAG sont indexées dans [`llms.txt`](llms.txt). Ce projet s’associe à [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) pour permettre aux agents IA d’effectuer des opérations autonomes sur les workflows avec suivi des décisions. Les mutations enregistrent un motif de décision non vide, mais cela ne vaut pas approbation humaine : certaines opérations de création, de construction, d’importation, d’utilisation de modèles et de récupération (pull) appliquent une valeur par défaut, tandis que les opérations de mise à jour, de retour arrière (rollback), de suppression et d’envoi (push) exigent une valeur non vide fournie par l’appelant.
 
 ## Navigation
 
@@ -200,7 +200,7 @@ Lier le gestionnaire à l’interface de bouclage n’empêche pas les connexion
 ## Installation et démarrage
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -210,7 +210,7 @@ Ouvrez <http://127.0.0.1:8100>. La documentation interactive de l’API est disp
 Pour le développement :
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -329,7 +329,7 @@ le serveur n8n généré.
 ## Association du gestionnaire et du serveur MCP
 
 `n8n-workflow-manager` et
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) sont conçus pour fonctionner
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) sont conçus pour fonctionner
 ensemble : le serveur MCP est la couche d’action pour l’IA, tandis que ce projet constitue la couche
 de gestion des états et de l’historique destinée aux utilisateurs, avec revue visuelle, décisions par workflow, versions
 et retour arrière. Un client peut lire `/api/workflows/{id}/history` avant une mutation. Certaines opérations fournissent un motif par défaut ; les opérations de mise à jour, de retour arrière (rollback), de suppression et d’envoi (push) exigent une décision non vide fournie par l’appelant. Les enregistrements de décision décrivent l’intention et ne certifient pas une approbation humaine.
@@ -338,7 +338,7 @@ Le journal de décisions faisant autorité se trouve ici et est indépendant du 
 même historique de revue peut donc couvrir le serveur MCP, `curl`, la CLI ou l’interface Web.
 
 Si vous exécutez n8n dans une pile auto-hébergée plutôt qu’en mode autonome,
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) lance n8n avec
+[ellmos-stack](https://github.com/open201miles/201miles-stack) lance n8n avec
 Ollama et un index documentaire via Docker Compose ; ce gestionnaire se connecte ensuite
 à cette instance comme à tout autre serveur n8n.
 Le contexte conversationnel peut aussi provenir d’un index d’historique fondé sur des récupérations à la demande,
@@ -353,12 +353,12 @@ tel que [ctx](https://github.com/ctxrs/ctx) (Apache-2.0).
 
 | Dépôt | Fonction | Intégration |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | Serveur MCP pour la gestion des workflows n8n | Couche d’action pour agents IA autonomes, avec audit des décisions |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | Pile locale tout-en-un pour l’IA et l’automatisation | Lance n8n, Ollama et KnowledgeDigest via Docker Compose |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | Base de connaissances centrale et mémoire MCP | Mémoire et coordination des agents entre les sessions |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | Registre multi-agents et orchestration des outils | Regroupement et routage dynamiques des outils |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | Serveur MCP pour la gestion des workflows n8n | Couche d’action pour agents IA autonomes, avec audit des décisions |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | Pile locale tout-en-un pour l’IA et l’automatisation | Lance n8n, Ollama et KnowledgeDigest via Docker Compose |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | Base de connaissances centrale et mémoire MCP | Mémoire et coordination des agents entre les sessions |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | Registre multi-agents et orchestration des outils | Regroupement et routage dynamiques des outils |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | Superviseur central de l’état et des tâches des automatisations | Supervision et surveillance de l’état au niveau système |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | Outil déterministe d’enregistrement et de relecture des sessions CLI | Audit interactif du terminal et vérification des sessions |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | Outil déterministe d’enregistrement et de relecture des sessions CLI | Audit interactif du terminal et vérification des sessions |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | Organisation faîtière open source | Normes partagées, directives de sécurité et gouvernance |
 
 ---

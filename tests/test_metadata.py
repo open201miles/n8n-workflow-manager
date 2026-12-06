@@ -84,17 +84,24 @@ class TestMetadataAndDocumentation(unittest.TestCase):
     def test_readme_ecosystem_matrix(self):
         """Verify sibling ecosystem tools matrix in both README files."""
         for readme, lang in [(self.readme_en, "EN"), (self.readme_de, "DE")]:
-            self.assertIn("ellmos-ai/n8n-manager-mcp", readme, f"MCP pairing missing in {lang}")
-            self.assertIn("ellmos-ai/ellmos-stack", readme, f"Stack pairing missing in {lang}")
+            self.assertIn("open201miles/n8n-manager-mcp", readme, f"MCP pairing missing in {lang}")
+            self.assertIn("open201miles/201miles-stack", readme, f"Stack pairing missing in {lang}")
             self.assertIn("open-bricks/open-bricks", readme, f"Umbrella pairing missing in {lang}")
 
     def test_security_policy_contract(self):
-        """Verify bilingual SECURITY.md contains SLAs, supported versions, and official contacts."""
+        """Verify bilingual SECURITY.md contains SLAs, supported versions, and the private reporting URL."""
         self.assertIn("0.2.x", self.security_text)
         self.assertIn("48 hours", self.security_text)
         self.assertIn("5 business days", self.security_text)
-        self.assertIn("security@open-bricks.org", self.security_text)
-        self.assertIn("security@ellmos.ai", self.security_text)
+        advisory_url = "https://github.com/open201miles/n8n-workflow-manager/security/advisories/new"
+        self.assertEqual(self.security_text.count(advisory_url), 2)
+        for address in (
+            "security@open-bricks.org",
+            "security@ellmos.ai",
+            "support@lukasgeiger.com",
+            "lukas@open-bricks.org",
+        ):
+            self.assertNotIn(address, self.security_text)
         self.assertIn("48 Stunden", self.security_text)
         self.assertIn("5 Werktagen", self.security_text)
 
@@ -112,9 +119,9 @@ class TestMetadataAndDocumentation(unittest.TestCase):
 
     def test_pep621_packaging_compliance(self):
         """Verify PEP 621/639 metadata, OS classifiers, and pytest configuration in pyproject.toml."""
-        self.assertIn('Changelog = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/CHANGELOG.md"', self.pyproject_text)
-        self.assertIn('Contributing = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/CONTRIBUTING.md"', self.pyproject_text)
-        self.assertIn('"Code of Conduct" = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/CODE_OF_CONDUCT.md"', self.pyproject_text)
+        self.assertIn('Changelog = "https://github.com/open201miles/n8n-workflow-manager/blob/main/CHANGELOG.md"', self.pyproject_text)
+        self.assertIn('Contributing = "https://github.com/open201miles/n8n-workflow-manager/blob/main/CONTRIBUTING.md"', self.pyproject_text)
+        self.assertIn('"Code of Conduct" = "https://github.com/open201miles/n8n-workflow-manager/blob/main/CODE_OF_CONDUCT.md"', self.pyproject_text)
         self.assertIn('"Third-Party Licenses"', self.pyproject_text)
         self.assertIn('"Operating System :: Microsoft :: Windows"', self.pyproject_text)
         self.assertIn('"Operating System :: POSIX :: Linux"', self.pyproject_text)
@@ -135,19 +142,20 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn(".mypy_cache/", self.gitignore_text)
 
     def test_marketing_log_untracked_and_llms_txt_freshness(self):
-        """Verify MARKETING-LOG.txt is untracked/ignored and llms.txt reflects current verified state."""
-        self.assertIn("MARKETING-LOG.txt", self.gitignore_text)
+        """Verify MARKETING-LOG.txt and TODO.md are untracked/ignored and llms.txt reflects current state."""
+        self.assertIn("/MARKETING-LOG.txt", self.gitignore_text.splitlines())
+        self.assertIn("/TODO.md", self.gitignore_text.splitlines())
         if (ROOT / ".git").exists():
             tracked = subprocess.run(
-                ["git", "ls-files", "MARKETING-LOG.txt"],
+                ["git", "ls-files", "MARKETING-LOG.txt", "TODO.md"],
                 cwd=ROOT,
                 capture_output=True,
                 text=True,
                 check=True,
             ).stdout.strip()
-            self.assertEqual(tracked, "", "MARKETING-LOG.txt must not be tracked in git")
+            self.assertEqual(tracked, "", "MARKETING-LOG.txt and TODO.md must not be tracked in git")
         self.assertIn("## Last-checked: 2026-11-23", self.llms_text)
-        self.assertIn("218 passed tests", self.llms_text)
+        self.assertIn("218 Pytest", self.llms_text)
 
     def test_readme_visual_screenshots_and_use_case_table(self):
         """Verify screenshots exist on disk and are embedded in both README files alongside use-case quick start."""
@@ -211,6 +219,10 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn("## English", self.coc_text)
         self.assertIn("## Deutsch", self.coc_text)
         self.assertIn("Contributor Covenant", self.coc_text)
+        self.assertIn("lukas@um-bruch.org", self.coc_text)
+        self.assertIn("reporting-abuse-or-spam", self.coc_text)
+        for dead in ("security@ellmos.ai", "security@open-bricks.org", "support@lukasgeiger.com", "lukas@open-bricks.org"):
+            self.assertNotIn(dead, self.coc_text)
         self.assertIn("## English", self.contributing_text)
         self.assertIn("## Deutsch", self.contributing_text)
         self.assertIn("python -m pytest -ra -v", self.contributing_text)
@@ -227,6 +239,8 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn("labels: bug", bug_tpl)
         self.assertIn("labels: enhancement", feat_tpl)
 
+        self.assertIn("exclude TODO.md", self.manifest_text)
+        self.assertNotIn("include TODO.md", self.manifest_text)
         for required_include in [
             "CODE_OF_CONDUCT.md",
             "CONTRIBUTING.md",
@@ -254,6 +268,8 @@ class TestMetadataAndDocumentation(unittest.TestCase):
             pytest_opts = data["tool"]["pytest"]["ini_options"]
             self.assertNotIn("--basetemp", pytest_opts.get("addopts", ""))
             self.assertIn(".pytest_temp", pytest_opts.get("norecursedirs", []))
+            for default_pat in ("*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}"):
+                self.assertIn(default_pat, pytest_opts.get("norecursedirs", []))
 
     def test_cli_help_and_version_contract(self):
         """Verify CLI parser exposes all documented subcommands and reports version 0.2.6."""
