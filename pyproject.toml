@@ -72,13 +72,13 @@ dev = [
 n8n-manager = "n8nManager.n8n_manager:main"
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/n8n-workflow-manager"
-Documentation = "https://github.com/ellmos-ai/n8n-workflow-manager#readme"
-Repository = "https://github.com/ellmos-ai/n8n-workflow-manager"
-Issues = "https://github.com/ellmos-ai/n8n-workflow-manager/issues"
-Changelog = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/CHANGELOG.md"
-"Third-Party Licenses" = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/THIRD_PARTY_LICENSES.md"
-Security = "https://github.com/ellmos-ai/n8n-workflow-manager/blob/main/SECURITY.md"
+Homepage = "https://github.com/open201miles/n8n-workflow-manager"
+Documentation = "https://github.com/open201miles/n8n-workflow-manager#readme"
+Repository = "https://github.com/open201miles/n8n-workflow-manager"
+Issues = "https://github.com/open201miles/n8n-workflow-manager/issues"
+Changelog = "https://github.com/open201miles/n8n-workflow-manager/blob/main/CHANGELOG.md"
+"Third-Party Licenses" = "https://github.com/open201miles/n8n-workflow-manager/blob/main/THIRD_PARTY_LICENSES.md"
+Security = "https://github.com/open201miles/n8n-workflow-manager/blob/main/SECURITY.md"
 "Parent Organization" = "https://github.com/ellmos-ai"
 "Umbrella Ecosystem" = "https://github.com/open-bricks"
 

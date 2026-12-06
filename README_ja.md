@@ -24,7 +24,7 @@
 [![LLM対応](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **AIエージェントとLLM向けの情報**: 機械可読な仕様とRAG検索語句は [`llms.txt`](llms.txt) にまとめられています。自律的なAIワークフロー操作と判断記録のため、[`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) と組み合わせて使えます。変更操作では空でない判断理由が記録されますが、人による承認手続きではありません。作成、ビルド、インポート、テンプレート、プルの一部の経路では既定値が使われます。一方、更新、ロールバック、削除、プッシュには、呼び出し元が指定する空でない値が必要です。
+> **AIエージェントとLLM向けの情報**: 機械可読な仕様とRAG検索語句は [`llms.txt`](llms.txt) にまとめられています。自律的なAIワークフロー操作と判断記録のため、[`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) と組み合わせて使えます。変更操作では空でない判断理由が記録されますが、人による承認手続きではありません。作成、ビルド、インポート、テンプレート、プルの一部の経路では既定値が使われます。一方、更新、ロールバック、削除、プッシュには、呼び出し元が指定する空でない値が必要です。
 
 ## ナビゲーション
 
@@ -199,7 +199,7 @@ Manager をループバックにバインドしても、設定済みの n8n サ�
 ## インストールと起動
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -209,7 +209,7 @@ n8n-manager serve
 開発環境の場合:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -315,11 +315,11 @@ SSH はバッチモードと `StrictHostKeyChecking=accept-new` を使います�
 ## Manager と MCP の連携
 
 `n8n-workflow-manager` と
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) は一対で使う設計です。MCP サーバーは AI の操作レイヤーであり、このプロジェクトは視覚的なレビュー、ワークフローごとの判断記録、バージョン、ロールバックを扱う状態・履歴のレイヤーです。クライアントは変更前に `/api/workflows/{id}/history` を参照できます。一部の経路では判断理由が既定値から記録されます。更新、ロールバック、削除、プッシュには呼び出し元が指定する空でない判断理由が必要です。判断記録は意図を示すもので、人による承認を証明するものではありません。
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) は一対で使う設計です。MCP サーバーは AI の操作レイヤーであり、このプロジェクトは視覚的なレビュー、ワークフローごとの判断記録、バージョン、ロールバックを扱う状態・履歴のレイヤーです。クライアントは変更前に `/api/workflows/{id}/history` を参照できます。一部の経路では判断理由が既定値から記録されます。更新、ロールバック、削除、プッシュには呼び出し元が指定する空でない判断理由が必要です。判断記録は意図を示すもので、人による承認を証明するものではありません。
 
 判断ログの正本はこのプロジェクトにあり、クライアントに依存しません。そのため、同じレビュー履歴を MCP サーバー、`curl`、CLI、Web UI で共有できます。
 
-n8n を単体ではなくセルフホスト型スタックの一部として実行する場合、[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) は Docker Compose を使って n8n、Ollama、ドキュメントインデックスを起動します。この Manager は、ほかの n8n サーバーと同様にそのインスタンスへ接続します。
+n8n を単体ではなくセルフホスト型スタックの一部として実行する場合、[ellmos-stack](https://github.com/open201miles/201miles-stack) は Docker Compose を使って n8n、Ollama、ドキュメントインデックスを起動します。この Manager は、ほかの n8n サーバーと同様にそのインスタンスへ接続します。
 会話の文脈には、[ctx](https://github.com/ctxrs/ctx)（Apache-2.0）のような pull 型の履歴インデックスも利用できます。
 
 ---
@@ -331,12 +331,12 @@ n8n を単体ではなくセルフホスト型スタックの一部として実�
 
 | リポジトリ | 目的 | 連携内容 |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | n8n ワークフロー管理用 MCP サーバー | 判断記録に対応した自律型 AI エージェントの操作レイヤー |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | ローカル AI と自動化の統合スタック | Docker Compose で n8n、Ollama、KnowledgeDigest を実行 |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | 中央ナレッジベースとメモリー MCP | セッションをまたぐエージェントの記憶と調整 |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | マルチエージェントの登録とツールのオーケストレーション | ツールの動的なバンドルとルーティング |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | n8n ワークフロー管理用 MCP サーバー | 判断記録に対応した自律型 AI エージェントの操作レイヤー |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | ローカル AI と自動化の統合スタック | Docker Compose で n8n、Ollama、KnowledgeDigest を実行 |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | 中央ナレッジベースとメモリー MCP | セッションをまたぐエージェントの記憶と調整 |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | マルチエージェントの登録とツールのオーケストレーション | ツールの動的なバンドルとルーティング |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | 自動化の稼働状況とタスクを一元管理する監督ツール | システムレベルの稼働状況オーケストレーションとウォッチドッグ |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | CLI セッションを決定論的に記録・再生するエンジン | 対話型ターミナルの監査とセッション検証 |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | CLI セッションを決定論的に記録・再生するエンジン | 対話型ターミナルの監査とセッション検証 |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | オープンソース組織のアンブレラ | 共通標準、セキュリティガイドライン、ガバナンス |
 
 ---
