@@ -12,7 +12,7 @@ Thank you for your interest in contributing to **n8n Workflow Manager**!
 ### Development Setup
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 ```
@@ -52,7 +52,7 @@ python -m build
 
 ### Reporting Issues & Security
 
-- Bugs and feature requests: [GitHub Issues](https://github.com/ellmos-ai/n8n-workflow-manager/issues).
+- Bugs and feature requests: [GitHub Issues](https://github.com/open201miles/n8n-workflow-manager/issues).
 - Security vulnerabilities: Do **not** open a public issue — follow [SECURITY.md](SECURITY.md).
 
 ---
@@ -65,7 +65,7 @@ Vielen Dank für dein Interesse an **n8n Workflow Manager**!
 ### Entwicklungseinrichtung
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 ```
@@ -105,5 +105,5 @@ python -m build
 
 ### Fehler & Sicherheitslücken melden
 
-- Fehler und Funktionswünsche: [GitHub Issues](https://github.com/ellmos-ai/n8n-workflow-manager/issues).
+- Fehler und Funktionswünsche: [GitHub Issues](https://github.com/open201miles/n8n-workflow-manager/issues).
 - Sicherheitslücken: Bitte **kein** öffentliches Issue eröffnen — siehe [SECURITY.md](SECURITY.md).

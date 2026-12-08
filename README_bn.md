@@ -23,7 +23,7 @@
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
 
 > [!NOTE]
-> **AI এজেন্ট ও LLM প্রসঙ্গ**: মেশিনে-পাঠযোগ্য স্পেসিফিকেশন এবং RAG অনুসন্ধান বাক্যাংশ [`llms.txt`](llms.txt)-এ সূচিবদ্ধ আছে। সিদ্ধান্ত-নথিভুক্ত স্বয়ংক্রিয় AI ওয়ার্কফ্লো পরিচালনার জন্য এটি [`n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp)-এর সঙ্গে কাজ করে। পরিবর্তনের ক্ষেত্রে ফাঁকা নয় এমন সিদ্ধান্তের যুক্তি নথিভুক্ত হয়, তবে এটি মানুষের অনুমোদনের ধাপ নয়: ওয়ার্কফ্লো তৈরি, নির্মাণ, আমদানি, টেমপ্লেট থেকে তৈরি এবং সার্ভার থেকে টেনে আনার কিছু পথে ডিফল্ট যুক্তি দেওয়া হয়; হালনাগাদ, স্থানীয় সংস্করণ ফেরত আনা, মুছে ফেলা এবং সার্ভারে পাঠানোর জন্য কলকারীকে ফাঁকা নয় এমন মান দিতে হয়।
+> **AI এজেন্ট ও LLM প্রসঙ্গ**: মেশিনে-পাঠযোগ্য স্পেসিফিকেশন এবং RAG অনুসন্ধান বাক্যাংশ [`llms.txt`](llms.txt)-এ সূচিবদ্ধ আছে। সিদ্ধান্ত-নথিভুক্ত স্বয়ংক্রিয় AI ওয়ার্কফ্লো পরিচালনার জন্য এটি [`n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp)-এর সঙ্গে কাজ করে। পরিবর্তনের ক্ষেত্রে ফাঁকা নয় এমন সিদ্ধান্তের যুক্তি নথিভুক্ত হয়, তবে এটি মানুষের অনুমোদনের ধাপ নয়: ওয়ার্কফ্লো তৈরি, নির্মাণ, আমদানি, টেমপ্লেট থেকে তৈরি এবং সার্ভার থেকে টেনে আনার কিছু পথে ডিফল্ট যুক্তি দেওয়া হয়; হালনাগাদ, স্থানীয় সংস্করণ ফেরত আনা, মুছে ফেলা এবং সার্ভারে পাঠানোর জন্য কলকারীকে ফাঁকা নয় এমন মান দিতে হয়।
 
 ## নেভিগেশন
 
@@ -198,7 +198,7 @@ n8n ওয়ার্কফ্লো ম্যানেজার এমন ক�
 ## ইনস্টল ও চালু করা
 
 ```bash
-pip install git+https://github.com/ellmos-ai/n8n-workflow-manager.git
+pip install git+https://github.com/open201miles/n8n-workflow-manager.git
 n8n-manager serve
 ```
 
@@ -208,7 +208,7 @@ n8n-manager serve
 ডেভেলপমেন্টের জন্য:
 
 ```bash
-git clone https://github.com/ellmos-ai/n8n-workflow-manager.git
+git clone https://github.com/open201miles/n8n-workflow-manager.git
 cd n8n-workflow-manager
 python -m pip install -e ".[dev]"
 python -m pytest -q
@@ -323,7 +323,7 @@ SSH ব্যাচ মোড এবং `StrictHostKeyChecking=accept-new` ব�
 ## Manager ও MCP জুটি
 
 `n8n-workflow-manager` এবং
-[n8n-manager-mcp](https://github.com/ellmos-ai/n8n-manager-mcp) জুটি হিসেবে
+[n8n-manager-mcp](https://github.com/open201miles/n8n-manager-mcp) জুটি হিসেবে
 তৈরি করা হয়েছে: MCP সার্ভারটি AI-এর কাজের স্তর, আর এই প্রকল্পটি মানুষের
 অবস্থা ও ইতিহাসের স্তর—এতে ভিজ্যুয়াল পর্যালোচনা, প্রতি-ওয়ার্কফ্লোর সিদ্ধান্ত,
 সংস্করণ এবং রোলব্যাক আছে। কোনো পরিবর্তনের আগে ক্লায়েন্ট
@@ -335,7 +335,7 @@ update, rollback, delete এবং push-এর জন্য কলকারী�
 পর্যালোচনা-ইতিহাস MCP সার্ভার, `curl`, CLI অথবা ওয়েব UI—সব ক্ষেত্রেই কাজে লাগে।
 
 আপনি যদি স্বতন্ত্রভাবে নয়, নিজে পরিচালিত স্ট্যাকের অংশ হিসেবে n8n চালান,
-[ellmos-stack](https://github.com/ellmos-ai/ellmos-stack) Docker Compose দিয়ে
+[ellmos-stack](https://github.com/open201miles/201miles-stack) Docker Compose দিয়ে
 n8n-এর সঙ্গে Ollama ও নথির সূচি চালু করে; এরপর এই ম্যানেজার অন্য যেকোনো n8n
 সার্ভারের মতো সেই ইনস্ট্যান্সে সংযোগ করে।
 কথোপকথনের প্রসঙ্গ অতিরিক্তভাবে [ctx](https://github.com/ctxrs/ctx) (Apache-2.0)-এর
@@ -350,12 +350,12 @@ n8n-এর সঙ্গে Ollama ও নথির সূচি চালু ক
 
 | রিপোজিটরি | উদ্দেশ্য | ইন্টিগ্রেশন |
 |---|---|---|
-| [`ellmos-ai/n8n-manager-mcp`](https://github.com/ellmos-ai/n8n-manager-mcp) | n8n ওয়ার্কফ্লো ব্যবস্থাপনার MCP সার্ভার | সিদ্ধান্ত নিরীক্ষাসহ স্বয়ংক্রিয় AI এজেন্টের কাজের স্তর |
-| [`ellmos-ai/ellmos-stack`](https://github.com/ellmos-ai/ellmos-stack) | একত্রিত স্থানীয় AI ও অটোমেশন স্ট্যাক | Docker Compose দিয়ে n8n, Ollama ও KnowledgeDigest চালায় |
-| [`ellmos-ai/ellmos-homebase-mcp`](https://github.com/ellmos-ai/ellmos-homebase-mcp) | কেন্দ্রীয় জ্ঞানভান্ডার ও স্মৃতি MCP | সেশন-জুড়ে এজেন্টের স্মৃতি ও সমন্বয় |
-| [`ellmos-ai/ellmos-controlcenter-mcp`](https://github.com/ellmos-ai/ellmos-controlcenter-mcp) | বহু-এজেন্ট রেজিস্ট্রি ও টুল অর্কেস্ট্রেশন | গতিশীল টুল-বান্ডলিং ও রাউটিং |
+| [`open201miles/n8n-manager-mcp`](https://github.com/open201miles/n8n-manager-mcp) | n8n ওয়ার্কফ্লো ব্যবস্থাপনার MCP সার্ভার | সিদ্ধান্ত নিরীক্ষাসহ স্বয়ংক্রিয় AI এজেন্টের কাজের স্তর |
+| [`open201miles/201miles-stack`](https://github.com/open201miles/201miles-stack) | একত্রিত স্থানীয় AI ও অটোমেশন স্ট্যাক | Docker Compose দিয়ে n8n, Ollama ও KnowledgeDigest চালায় |
+| [`open201miles/homebase-mcp`](https://github.com/open201miles/homebase-mcp) | কেন্দ্রীয় জ্ঞানভান্ডার ও স্মৃতি MCP | সেশন-জুড়ে এজেন্টের স্মৃতি ও সমন্বয় |
+| [`open201miles/controlcenter-mcp`](https://github.com/open201miles/controlcenter-mcp) | বহু-এজেন্ট রেজিস্ট্রি ও টুল অর্কেস্ট্রেশন | গতিশীল টুল-বান্ডলিং ও রাউটিং |
 | [`dev-bricks/automation-master`](https://github.com/dev-bricks/automation-master) | কেন্দ্রীয় অটোমেশন স্বাস্থ্য ও কাজের তদারক | সিস্টেম-স্তরের স্বাস্থ্য-সমন্বয় ও স্বয়ংক্রিয় নজরদারি |
-| [`ellmos-ai/clirec`](https://github.com/ellmos-ai/clirec) | নির্ধারিত CLI সেশন রেকর্ডার ও পুনরায় চালানোর ইঞ্জিন | ইন্টারঅ্যাকটিভ টার্মিনাল নিরীক্ষা ও সেশন যাচাইকরণ |
+| [`open201miles/clirec`](https://github.com/open201miles/clirec) | নির্ধারিত CLI সেশন রেকর্ডার ও পুনরায় চালানোর ইঞ্জিন | ইন্টারঅ্যাকটিভ টার্মিনাল নিরীক্ষা ও সেশন যাচাইকরণ |
 | [`open-bricks/open-bricks`](https://github.com/open-bricks) | ছাতার মতো ওপেন-সোর্স সংস্থা | ভাগ করা মানদণ্ড, নিরাপত্তা নির্দেশিকা ও শাসনব্যবস্থা |
 
 ---

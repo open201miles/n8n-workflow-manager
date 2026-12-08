@@ -21,8 +21,7 @@ Only the latest release branch receives active security patches. We recommend al
 If you discover a security vulnerability in **n8n-workflow-manager**, please report it responsibly:
 
 1. **Do NOT open a public GitHub issue.**
-2. **Preferred Method**: Use GitHub's [Private Vulnerability Reporting](https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new).
-3. **No e-mail channel**: There is currently no monitored mailbox for security reports. Please use [Report a vulnerability](https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new) instead of e-mail.
+2. **Private reporting**. Use GitHub's [Private Vulnerability Reporting](https://github.com/open201miles/n8n-workflow-manager/security/advisories/new).
 
 ### Response SLA & Coordination Commitment
 
@@ -62,8 +61,7 @@ Ausschließlich der jeweils aktuelle Release-Zweig wird aktiv mit Sicherheitsakt
 Wenn Sie eine Sicherheitslücke in **n8n-workflow-manager** entdecken:
 
 1. **Erstellen Sie KEIN öffentliches GitHub-Issue.**
-2. **Bevorzugter Weg**: Nutzen Sie GitHubs [Private Schwachstellenmeldung](https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new).
-3. **Kein E-Mail-Kanal**: Derzeit gibt es kein überwachtes Postfach für Sicherheitsmeldungen. Bitte nutzen Sie statt E-Mail [Schwachstelle melden](https://github.com/ellmos-ai/n8n-workflow-manager/security/advisories/new).
+2. **Vertraulich melden**. Nutzen Sie GitHubs [Private Schwachstellenmeldung](https://github.com/open201miles/n8n-workflow-manager/security/advisories/new).
 
 ### SLA-Zusage & Reaktionszeiten
 
