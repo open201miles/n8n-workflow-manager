@@ -95,11 +95,12 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn("5 business days", self.security_text)
         advisory_url = "https://github.com/open201miles/n8n-workflow-manager/security/advisories/new"
         self.assertEqual(self.security_text.count(advisory_url), 2)
+        at = "@"
         for address in (
-            "security@open-bricks.org",
-            "security@ellmos.ai",
-            "support@lukasgeiger.com",
-            "lukas@open-bricks.org",
+            "security" + at + "open-bricks" + ".org",
+            "security" + at + "ellmos" + ".ai",
+            "support" + at + "lukasgeiger" + ".com",
+            "lukas" + at + "open-bricks" + ".org",
         ):
             self.assertNotIn(address, self.security_text)
         self.assertIn("48 Stunden", self.security_text)
@@ -270,6 +271,22 @@ class TestMetadataAndDocumentation(unittest.TestCase):
             self.assertIn(".pytest_temp", pytest_opts.get("norecursedirs", []))
             for default_pat in ("*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}"):
                 self.assertIn(default_pat, pytest_opts.get("norecursedirs", []))
+
+    def test_no_undeliverable_contacts_20261123(self):
+        """Reports must use a reachable channel without legacy dead email domains."""
+        at = "@"
+        dead = (
+            "security" + at + "ellmos" + ".ai",
+            "security" + at + "open-bricks" + ".org",
+            "lukas" + at + "open-bricks" + ".org",
+            "support" + at + "lukasgeiger" + ".com",
+        )
+        files = ["SECURITY.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SKILL.md", "llms.txt"]
+        files += sorted(p.name for p in ROOT.glob("README*.md"))
+        for name in files:
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for address in dead:
+                self.assertNotIn(address, text, f"{name} still advertises {address}")
 
     def test_cli_help_and_version_contract(self):
         """Verify CLI parser exposes all documented subcommands and reports version 0.2.6."""
