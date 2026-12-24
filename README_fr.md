@@ -14,12 +14,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -115,7 +113,7 @@ sequenceDiagram
 | 7 | **Gestion des clés API** | Les clés n8n enregistrées sont conservées dans les données locales de chaque utilisateur et masquées dans les réponses de l’API et de l’interface. | Les clés sont stockées sans chiffrement ; protégez le répertoire de données utilisateur comme indiqué dans SECURITY.md. |
 | 8 | **Interfaces** | Le projet fournit une interface Web, une API REST et une CLI ; un compagnon MCP est maintenu séparément. | Le compagnon utilise l’API de ce projet ; il ne modifie pas le comportement local ou distant décrit ci-dessus. |
 | 9 | **Modèle de privilèges** | L’application et l’image Docker sont conçues pour fonctionner sans privilèges élevés. | Cela décrit la configuration d’exécution documentée. |
-| 10 | **Politique de réponse aux incidents de sécurité** | SECURITY.md s’engage à fournir une première réponse sous 48 heures et à effectuer le triage sous cinq jours ouvrés. | Il s’agit d’un engagement prévu par la politique, pas d’une garantie à l’exécution ni d’une promesse de livrer un correctif sous 48 heures. |
+| 10 | **Politique de réponse aux incidents de sécurité** | SECURITY.md vise à fournir une première réponse sous 48 heures et à effectuer le triage sous cinq jours ouvrés. | Il s’agit d’un objectif prévu par la politique, pas d’une garantie à l’exécution ni d’une promesse de livrer un correctif sous 48 heures. |
 
 ---
 
@@ -142,9 +140,6 @@ n8n Workflow Manager s’adresse aux équipes techniques, aux opérateurs et aux
 - **`[PERSONA-03]`** Responsables de la sécurité et de la conformité : équipes qui ont besoin d’un historique local des versions de workflows et des décisions dans SQLite, du masquage des clés API dans les réponses, de ressources front-end incluses localement et d’une exécution sans privilèges élevés. L’historique SQLite n’est ni immuable ni protégé contre la falsification.
 - **`[PERSONA-04]`** Ingénieurs DevOps et fiabilité des sites (SRE) : équipes qui utilisent l’API REST, la synchronisation par serveur et le retour arrière local vers des versions conservées. Gardez des sauvegardes indépendantes pour la reprise après sinistre ; l’historique des workflows ne garantit pas la sauvegarde.
 
-#### Mots-clés de recherche à forte intention
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -163,7 +158,7 @@ Capacités et limites du projet. Ce tableau ne formule aucune affirmation compar
 | 7 | **Gestion des clés API** | Les clés n8n enregistrées sont conservées dans les données locales de chaque utilisateur et masquées dans les réponses de l’API et de l’interface. | Les clés sont stockées sans chiffrement ; protégez le répertoire de données utilisateur comme indiqué dans SECURITY.md. |
 | 8 | **Interfaces** | Le projet fournit une interface Web, une API REST et une CLI ; un compagnon MCP est maintenu séparément. | Le compagnon utilise l’API de ce projet ; il ne modifie pas le comportement local ou distant décrit ci-dessus. |
 | 9 | **Modèle de privilèges** | L’application et l’image Docker sont conçues pour fonctionner sans privilèges élevés. | Cela décrit la configuration d’exécution documentée. |
-| 10 | **Politique de réponse aux incidents de sécurité** | SECURITY.md s’engage à fournir une première réponse sous 48 heures et à effectuer le triage sous cinq jours ouvrés. | Il s’agit d’un engagement prévu par la politique, pas d’une garantie à l’exécution ni d’une promesse de livrer un correctif sous 48 heures. |
+| 10 | **Politique de réponse aux incidents de sécurité** | SECURITY.md vise à fournir une première réponse sous 48 heures et à effectuer le triage sous cinq jours ouvrés. | Il s’agit d’un objectif prévu par la politique, pas d’une garantie à l’exécution ni d’une promesse de livrer un correctif sous 48 heures. |
 
 ---
 

@@ -14,12 +14,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Versão: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![Licença: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Estilo de código: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Prioridade local](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Segurança: sem elevação](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![SLA de segurança: 48 h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecossistema: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Organização agregadora: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![Preparado para LLMs](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -115,7 +113,7 @@ sequenceDiagram
 | 7 | **Gestão de chaves de API** | As chaves n8n registadas ficam nos dados locais de cada utilizador e são ocultadas nas respostas da API e da interface. | As chaves são guardadas sem encriptação; proteja o diretório de dados do utilizador conforme indicado em SECURITY.md. |
 | 8 | **Interfaces** | O projeto disponibiliza uma interface no navegador, uma API REST e uma CLI; o complemento MCP é mantido à parte. | O complemento usa a API deste projeto; não altera o comportamento local/remoto descrito acima. |
 | 9 | **Modelo de privilégios** | A aplicação e a imagem Docker foram concebidas para funcionar sem privilégios elevados. | Esta descrição corresponde à configuração de execução documentada. |
-| 10 | **Política de resposta de segurança** | SECURITY.md compromete-se a dar uma resposta inicial no prazo de 48 horas e a fazer a triagem no prazo de cinco dias úteis. | Trata-se de um compromisso de política, não de uma garantia do comportamento do sistema em execução nem de uma promessa de disponibilizar uma correção em 48 horas. |
+| 10 | **Política de resposta de segurança** | SECURITY.md propõe-se a dar uma resposta inicial no prazo de 48 horas e a fazer a triagem no prazo de cinco dias úteis. | Trata-se de um objetivo de política, não de uma garantia do comportamento do sistema em execução nem de uma promessa de disponibilizar uma correção em 48 horas. |
 
 ---
 
@@ -142,9 +140,6 @@ O n8n Workflow Manager destina-se a equipas técnicas, operadores e agentes de I
 - **`[PERSONA-03]` Responsáveis de segurança e conformidade**: Equipas que precisam de histórico local de versões de fluxos de trabalho e decisões em SQLite, ocultação de chaves de API nas respostas, recursos de frontend incluídos no pacote e execução sem privilégios elevados. O histórico SQLite não é imutável nem inviolável.
 - **`[PERSONA-04]` Engenheiros de DevOps e de fiabilidade do site (SRE)**: Equipas que usam a API REST, sincronização ao âmbito do servidor e reversão local para versões retidas. Mantenha cópias de segurança independentes para recuperação em caso de desastre; o histórico dos fluxos de trabalho não é uma garantia de cópia de segurança.
 
-#### Termos de pesquisa e palavras-chave de elevada intenção
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -163,7 +158,7 @@ Capacidades e limites do projeto. Esta tabela não apresenta alegações compara
 | 7 | **Gestão de chaves de API** | As chaves n8n registadas ficam nos dados locais de cada utilizador e são ocultadas nas respostas da API e da interface. | As chaves são guardadas sem encriptação; proteja o diretório de dados do utilizador conforme indicado em SECURITY.md. |
 | 8 | **Interfaces** | O projeto disponibiliza uma interface no navegador, uma API REST e uma CLI; o complemento MCP é mantido à parte. | O complemento usa a API deste projeto; não altera o comportamento local/remoto descrito acima. |
 | 9 | **Modelo de privilégios** | A aplicação e a imagem Docker foram concebidas para funcionar sem privilégios elevados. | Esta descrição corresponde à configuração de execução documentada. |
-| 10 | **Política de resposta de segurança** | SECURITY.md compromete-se a dar uma resposta inicial no prazo de 48 horas e a fazer a triagem no prazo de cinco dias úteis. | Trata-se de um compromisso de política, não de uma garantia do comportamento do sistema em execução nem de uma promessa de disponibilizar uma correção em 48 horas. |
+| 10 | **Política de resposta de segurança** | SECURITY.md propõe-se a dar uma resposta inicial no prazo de 48 horas e a fazer a triagem no prazo de cinco dias úteis. | Trata-se de um objetivo de política, não de uma garantia do comportamento do sistema em execução nem de uma promessa de disponibilizar uma correção em 48 horas. |
 
 ---
 

@@ -13,12 +13,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -114,7 +112,7 @@ sequenceDiagram
 | 7 | **التعامل مع مفاتيح API** | تُحفظ مفاتيح n8n المسجلة ضمن بيانات محلية خاصة بكل مستخدم، وتُحجب في ردود API وواجهة المستخدم. | تُخزَّن المفاتيح دون تشفير؛ لذا احمِ مجلد بيانات المستخدم كما هو موضح في SECURITY.md. |
 | 8 | **الواجهات** | يوفر المشروع واجهة متصفح وREST API وCLI؛ ويُصان مكوّن MCP المصاحب في مشروع منفصل. | يستخدم المكوّن المصاحب API هذا المشروع؛ ولا يغيّر السلوك المحلي أو البعيد الموضح أعلاه. |
 | 9 | **نموذج الصلاحيات** | صُمم التطبيق وصورة Docker للعمل دون صلاحيات مرتفعة. | يصف ذلك إعداد وقت التشغيل الموثق. |
-| 10 | **سياسة الاستجابة الأمنية** | تتعهد SECURITY.md باستجابة أولية خلال 48 ساعة وبالفرز خلال خمسة أيام عمل. | هذا التزام في السياسة، وليس ضماناً تشغيلياً أو وعداً بإصدار تصحيح خلال 48 ساعة. |
+| 10 | **سياسة الاستجابة الأمنية** | تهدف SECURITY.md إلى استجابة أولية خلال 48 ساعة وإلى الفرز خلال خمسة أيام عمل. | هذا هدف في السياسة، وليس ضماناً تشغيلياً أو وعداً بإصدار تصحيح خلال 48 ساعة. |
 
 ---
 
@@ -141,9 +139,6 @@ sequenceDiagram
 - **`[PERSONA-03]` مسؤولو الأمن والامتثال**: فرق تحتاج إلى سجل محلي لإصدارات تدفقات العمل والقرارات في SQLite، وحجب مفاتيح API في الردود، وأصول واجهة أمامية مضمنة، وبيئة تشغيل بلا صلاحيات مرتفعة. بيانات سجل SQLite محلية عادية قابلة للتعديل، ولا توفر حماية من العبث.
 - **`[PERSONA-04]` مهندسو DevOps وموثوقية المواقع (SRE)**: فرق تستخدم REST API والمزامنة المحددة بالخادم والتراجع المحلي إلى إصدارات محفوظة. احتفظ بنسخ احتياطية مستقلة للتعافي من الكوارث؛ فسجل تدفقات العمل ليس ضماناً للنسخ الاحتياطي.
 
-#### كلمات البحث والاكتشاف ذات النية المرتفعة
-- `local n8n workflow manager`، `visual n8n graph viewer`، `n8n multi-server sync`، `decision-tracked workflow automation`، `n8n-manager-mcp companion`، `local-first workflow rollback`، `vis.js n8n editor`، `fastapi n8n controller`، `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -162,7 +157,7 @@ sequenceDiagram
 | 7 | **التعامل مع مفاتيح API** | تُحفظ مفاتيح n8n المسجلة ضمن بيانات محلية خاصة بكل مستخدم، وتُحجب في ردود API وواجهة المستخدم. | تُخزَّن المفاتيح دون تشفير؛ لذا احمِ مجلد بيانات المستخدم كما هو موضح في SECURITY.md. |
 | 8 | **الواجهات** | يوفر المشروع واجهة متصفح وREST API وCLI؛ ويُصان مكوّن MCP المصاحب في مشروع منفصل. | يستخدم المكوّن المصاحب API هذا المشروع؛ ولا يغيّر السلوك المحلي أو البعيد الموضح أعلاه. |
 | 9 | **نموذج الصلاحيات** | صُمم التطبيق وصورة Docker للعمل دون صلاحيات مرتفعة. | يصف ذلك إعداد وقت التشغيل الموثق. |
-| 10 | **سياسة الاستجابة الأمنية** | تتعهد SECURITY.md باستجابة أولية خلال 48 ساعة وبالفرز خلال خمسة أيام عمل. | هذا التزام في السياسة، وليس ضماناً تشغيلياً أو وعداً بإصدار تصحيح خلال 48 ساعة. |
+| 10 | **سياسة الاستجابة الأمنية** | تهدف SECURITY.md إلى استجابة أولية خلال 48 ساعة وإلى الفرز خلال خمسة أيام عمل. | هذا هدف في السياسة، وليس ضماناً تشغيلياً أو وعداً بإصدار تصحيح خلال 48 ساعة. |
 
 ---
 

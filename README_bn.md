@@ -12,12 +12,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -113,7 +111,7 @@ sequenceDiagram
 | 7 | **API কী ব্যবস্থাপনা** | নিবন্ধিত n8n কী প্রতি-ব্যবহারকারীর স্থানীয় ডেটায় রাখা হয় এবং API/UI উত্তরে আড়াল করা হয়। | কী-গুলো এনক্রিপ্ট করা অবস্থায় সংরক্ষিত হয় না; SECURITY.md-এ বর্ণিতভাবে ব্যবহারকারীর ডেটা ডিরেক্টরি সুরক্ষিত রাখুন। |
 | 8 | **ইন্টারফেস** | প্রকল্পে ব্রাউজার UI, REST API এবং CLI আছে; MCP সহযোগী আলাদাভাবে রক্ষণাবেক্ষণ করা হয়। | সহযোগীটি এই প্রকল্পের API ব্যবহার করে; উপরে বর্ণিত স্থানীয়/দূরবর্তী আচরণ বদলায় না। |
 | 9 | **বিশেষাধিকার মডেল** | অ্যাপ্লিকেশন ও Docker ইমেজ উচ্চতর বিশেষাধিকার ছাড়া চালানোর জন্য নকশা করা হয়েছে। | এটি নথিভুক্ত রানটাইম কনফিগারেশনকে বর্ণনা করে। |
-| 10 | **নিরাপত্তা-প্রতিক্রিয়া নীতি** | SECURITY.md-এ 48 ঘণ্টার মধ্যে প্রাথমিক প্রতিক্রিয়া এবং পাঁচ কর্মদিবসের মধ্যে ট্রায়াজের অঙ্গীকার আছে। | এটি নীতিগত অঙ্গীকার; রানটাইম নিশ্চয়তা বা 48 ঘণ্টার মধ্যে প্যাচ প্রকাশের প্রতিশ্রুতি নয়। |
+| 10 | **নিরাপত্তা-প্রতিক্রিয়া নীতি** | SECURITY.md-এ 48 ঘণ্টার মধ্যে প্রাথমিক প্রতিক্রিয়া এবং পাঁচ কর্মদিবসের মধ্যে ট্রায়াজের লক্ষ্য আছে। | এটি নীতিগত লক্ষ্য; রানটাইম নিশ্চয়তা বা 48 ঘণ্টার মধ্যে প্যাচ প্রকাশের প্রতিশ্রুতি নয়। |
 
 ---
 
@@ -140,9 +138,6 @@ n8n ওয়ার্কফ্লো ম্যানেজার এমন ক�
 - **`[PERSONA-03]` নিরাপত্তা ও কমপ্লায়েন্স কর্মকর্তা**: এমন দল, যাদের স্থানীয় SQLite-এ ওয়ার্কফ্লোর সংস্করণ ও সিদ্ধান্তের ইতিহাস, উত্তরে API কী আড়াল, অন্তর্ভুক্ত ফ্রন্টএন্ড উপকরণ এবং উচ্চতর বিশেষাধিকারহীন রানটাইম দরকার। SQLite ইতিহাস অপরিবর্তনীয় বা কারসাজি-প্রতিরোধী নয়।
 - **`[PERSONA-04]` DevOps ও সাইট রিলায়েবিলিটি ইঞ্জিনিয়ার (SRE)**: REST API, সার্ভার-নির্দিষ্ট সিঙ্ক এবং সংরক্ষিত সংস্করণ থেকে স্থানীয় রোলব্যাক ব্যবহার করা দল। দুর্যোগ-পরবর্তী পুনরুদ্ধারের জন্য আলাদা ব্যাকআপ রাখুন; ওয়ার্কফ্লো ইতিহাস ব্যাকআপের নিশ্চয়তা নয়।
 
-#### উচ্চ-উদ্দেশ্যভিত্তিক খুঁজে পাওয়া ও অনুসন্ধানের কীওয়ার্ড
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -161,7 +156,7 @@ n8n ওয়ার্কফ্লো ম্যানেজার এমন ক�
 | 7 | **API কী ব্যবস্থাপনা** | নিবন্ধিত n8n কী প্রতি-ব্যবহারকারীর স্থানীয় ডেটায় রাখা হয় এবং API/UI উত্তরে আড়াল করা হয়। | কী-গুলো এনক্রিপ্ট করা অবস্থায় সংরক্ষিত হয় না; SECURITY.md-এ বর্ণিতভাবে ব্যবহারকারীর ডেটা ডিরেক্টরি সুরক্ষিত রাখুন। |
 | 8 | **ইন্টারফেস** | প্রকল্পে ব্রাউজার UI, REST API এবং CLI আছে; MCP সহযোগী আলাদাভাবে রক্ষণাবেক্ষণ করা হয়। | সহযোগীটি এই প্রকল্পের API ব্যবহার করে; উপরে বর্ণিত স্থানীয়/দূরবর্তী আচরণ বদলায় না। |
 | 9 | **বিশেষাধিকার মডেল** | অ্যাপ্লিকেশন ও Docker ইমেজ উচ্চতর বিশেষাধিকার ছাড়া চালানোর জন্য নকশা করা হয়েছে। | এটি নথিভুক্ত রানটাইম কনফিগারেশনকে বর্ণনা করে। |
-| 10 | **নিরাপত্তা-প্রতিক্রিয়া নীতি** | SECURITY.md-এ 48 ঘণ্টার মধ্যে প্রাথমিক প্রতিক্রিয়া এবং পাঁচ কর্মদিবসের মধ্যে ট্রায়াজের অঙ্গীকার আছে। | এটি নীতিগত অঙ্গীকার; রানটাইম নিশ্চয়তা বা 48 ঘণ্টার মধ্যে প্যাচ প্রকাশের প্রতিশ্রুতি নয়। |
+| 10 | **নিরাপত্তা-প্রতিক্রিয়া নীতি** | SECURITY.md-এ 48 ঘণ্টার মধ্যে প্রাথমিক প্রতিক্রিয়া এবং পাঁচ কর্মদিবসের মধ্যে ট্রায়াজের লক্ষ্য আছে। | এটি নীতিগত লক্ষ্য; রানটাইম নিশ্চয়তা বা 48 ঘণ্টার মধ্যে প্যাচ প্রকাশের প্রতিশ্রুতি নয়। |
 
 ---
 

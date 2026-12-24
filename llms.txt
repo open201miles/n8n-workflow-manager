@@ -69,7 +69,7 @@ Architecture & Invariants:
 - Visual Interface Walkthrough: bundled screenshots of dashboard and interactive vis.js graph inspector.
 - Target Audience Personas: tailored for sysadmins, AI architects, compliance officers, and SREs.
 - 10-row project capability and boundary table; it makes no competitor product claims.
-- Security response policy: 48-hour initial response and five-business-day triage commitments in SECURITY.md; policy commitments, not a runtime guarantee or patch deadline.
+- Security response policy: 48-hour initial response and five-business-day triage goals in SECURITY.md; policy goals, not a runtime guarantee or patch deadline.
 
 Notes:
 - This repository is not the n8n project itself. It is a companion manager for imported or connected n8n workflows. It is an independent community project, not affiliated with, endorsed by, or sponsored by n8n GmbH; "n8n" is a trademark of its respective owner.
