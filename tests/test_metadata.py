@@ -220,7 +220,7 @@ class TestMetadataAndDocumentation(unittest.TestCase):
         self.assertIn("## English", self.coc_text)
         self.assertIn("## Deutsch", self.coc_text)
         self.assertIn("Contributor Covenant", self.coc_text)
-        self.assertIn("lukas@um-bruch.org", self.coc_text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", self.coc_text)
         self.assertIn("reporting-abuse-or-spam", self.coc_text)
         for dead in ("security@ellmos.ai", "security@open-bricks.org", "support@lukasgeiger.com", "lukas@open-bricks.org"):
             self.assertNotIn(dead, self.coc_text)
