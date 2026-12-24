@@ -12,12 +12,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -114,7 +112,7 @@ sequenceDiagram
 | 7 | **Gestión de claves API** | Las claves n8n registradas se guardan en datos locales del usuario y se ocultan en respuestas de API/UI. | Las claves se guardan sin cifrar; protege el directorio de datos del usuario como indica SECURITY.md. |
 | 8 | **Interfaces** | El proyecto ofrece interfaz web, API REST y CLI; el complemento MCP se mantiene por separado. | El complemento usa la API de este proyecto y no cambia el comportamiento local/remoto descrito. |
 | 9 | **Privilegios** | La aplicación y la imagen Docker están diseñadas para ejecutarse sin privilegios elevados. | Esto describe la configuración de ejecución documentada. |
-| 10 | **Política de respuesta de seguridad** | SECURITY.md se compromete a responder inicialmente en 48 horas y a hacer la clasificación en cinco días laborables. | Compromiso de política, no garantía de ejecución ni promesa de publicar un parche en 48 horas. |
+| 10 | **Política de respuesta de seguridad** | SECURITY.md aspira a responder inicialmente en 48 horas y a hacer la clasificación en cinco días laborables. | Objetivo de política, no garantía de ejecución ni promesa de publicar un parche en 48 horas. |
 
 ---
 
@@ -141,9 +139,6 @@ n8n Workflow Manager está dirigido a equipos técnicos, operadores y agentes de
 - **`[PERSONA-03]` Responsables de seguridad y cumplimiento**: Equipos que necesitan historial local de versiones y decisiones en SQLite, claves API ocultas en las respuestas, recursos del frontend incluidos localmente y ejecución sin privilegios elevados. El historial SQLite no es inmutable ni a prueba de manipulaciones.
 - **`[PERSONA-04]` Ingenieros de DevOps y fiabilidad del sitio (SRE)**: Equipos que utilizan la API REST, la sincronización por servidor y la reversión local desde versiones conservadas. Mantén copias de seguridad independientes para la recuperación ante desastres; el historial de flujos no garantiza copias de seguridad.
 
-#### Visibilidad en búsquedas y palabras clave de alta intención
-- `gestor local de flujos de n8n`, `visor de grafos de n8n`, `sincronización de n8n entre varios servidores`, `automatización de flujos con decisiones registradas`, `complemento n8n-manager-mcp`, `reversión local de flujos de n8n`, `editor de n8n con vis.js`, `controlador de n8n con FastAPI`, `exportación sin conexión de documentación de n8n`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -162,7 +157,7 @@ Capacidades y límites del proyecto. Esta tabla no hace afirmaciones comparativa
 | 7 | **Gestión de claves API** | Las claves n8n registradas se guardan en datos locales del usuario y se ocultan en respuestas de API/UI. | Las claves se guardan sin cifrar; protege el directorio de datos del usuario como indica SECURITY.md. |
 | 8 | **Interfaces** | El proyecto ofrece interfaz web, API REST y CLI; el complemento MCP se mantiene por separado. | El complemento usa la API de este proyecto y no cambia el comportamiento local/remoto descrito. |
 | 9 | **Privilegios** | La aplicación y la imagen Docker están diseñadas para ejecutarse sin privilegios elevados. | Esto describe la configuración de ejecución documentada. |
-| 10 | **Política de respuesta de seguridad** | SECURITY.md se compromete a responder inicialmente en 48 horas y a hacer la clasificación en cinco días laborables. | Compromiso de política, no garantía de ejecución ni promesa de publicar un parche en 48 horas. |
+| 10 | **Política de respuesta de seguridad** | SECURITY.md aspira a responder inicialmente en 48 horas y a hacer la clasificación en cinco días laborables. | Objetivo de política, no garantía de ejecución ni promesa de publicar un parche en 48 horas. |
 
 ---
 

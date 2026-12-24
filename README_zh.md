@@ -13,12 +13,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -114,7 +112,7 @@ sequenceDiagram
 | 7 | **API 密钥处理** | 已注册的 n8n 密钥存储在每位用户的本地数据中，并在 API/UI 响应中脱敏。 | 密钥以未加密形式存储；请按 SECURITY.md 中的说明保护用户数据目录。 |
 | 8 | **接口** | 项目提供浏览器 UI、REST API 和 CLI；MCP 配套组件单独维护。 | 配套组件使用本项目的 API；不会改变上述本地/远程行为。 |
 | 9 | **权限模型** | 应用和 Docker 镜像旨在以非特权方式运行。 | 这描述的是文档所述的运行时配置。 |
-| 10 | **安全响应政策** | SECURITY.md 承诺在 48 小时内首次响应，并在五个工作日内完成分诊。 | 这是政策承诺，不是运行时保证，也不承诺在 48 小时内发布补丁。 |
+| 10 | **安全响应政策** | SECURITY.md 力争在 48 小时内首次响应，并在五个工作日内完成分诊。 | 这是政策目标，不是运行时保证，也不承诺在 48 小时内发布补丁。 |
 
 ---
 
@@ -141,9 +139,6 @@ n8n Workflow Manager 面向技术团队、运维人员和 AI 智能体，帮助�
 - **`[PERSONA-03]` 安全与合规负责人**：需要本地 SQLite 工作流版本和决策历史、响应中的 API 密钥脱敏、本地打包的前端资源，以及非特权运行方式的团队。SQLite 历史记录不可视为不可变或防篡改数据。
 - **`[PERSONA-04]` DevOps 与站点可靠性工程师（SRE）**：使用 REST API、按服务器范围同步，以及从保留版本进行本地回滚的团队。请维护独立备份以用于灾难恢复；工作流历史记录不保证可用于备份恢复。
 
-#### 高意图发现与搜索关键词
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -162,7 +157,7 @@ n8n Workflow Manager 面向技术团队、运维人员和 AI 智能体，帮助�
 | 7 | **API 密钥处理** | 已注册的 n8n 密钥存储在每位用户的本地数据中，并在 API/UI 响应中脱敏。 | 密钥以未加密形式存储；请按 SECURITY.md 中的说明保护用户数据目录。 |
 | 8 | **接口** | 项目提供浏览器 UI、REST API 和 CLI；MCP 配套组件单独维护。 | 配套组件使用本项目的 API；不会改变上述本地/远程行为。 |
 | 9 | **权限模型** | 应用和 Docker 镜像旨在以非特权方式运行。 | 这描述的是文档所述的运行时配置。 |
-| 10 | **安全响应政策** | SECURITY.md 承诺在 48 小时内首次响应，并在五个工作日内完成分诊。 | 这是政策承诺，不是运行时保证，也不承诺在 48 小时内发布补丁。 |
+| 10 | **安全响应政策** | SECURITY.md 力争在 48 小时内首次响应，并在五个工作日内完成分诊。 | 这是政策目标，不是运行时保证，也不承诺在 48 小时内发布补丁。 |
 
 ---
 

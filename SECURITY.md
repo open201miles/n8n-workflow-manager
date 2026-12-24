@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) · [Deutsch](#deutsch)
 
 ---
@@ -23,7 +27,7 @@ If you discover a security vulnerability in **n8n-workflow-manager**, please rep
 1. **Do NOT open a public GitHub issue.**
 2. **Private reporting**. Use GitHub's [Private Vulnerability Reporting](https://github.com/open201miles/n8n-workflow-manager/security/advisories/new).
 
-### Response SLA & Coordination Commitment
+### Response SLA & Coordination Goal
 
 - **Initial Response**: Within **48 hours**, acknowledging receipt and providing a primary point of contact.
 - **Triage & Severity Assessment**: Within **5 business days**, confirming reproduction and proposed fix vector.
@@ -63,7 +67,7 @@ Wenn Sie eine Sicherheitslücke in **n8n-workflow-manager** entdecken:
 1. **Erstellen Sie KEIN öffentliches GitHub-Issue.**
 2. **Vertraulich melden**. Nutzen Sie GitHubs [Private Schwachstellenmeldung](https://github.com/open201miles/n8n-workflow-manager/security/advisories/new).
 
-### SLA-Zusage & Reaktionszeiten
+### SLA-Zielfrist & Reaktionszeiten
 
 - **Erstreaktion**: Innerhalb von **48 Stunden** bestätigen wir den Eingang und benennen einen Ansprechpartner.
 - **Triage & Einstufung**: Innerhalb von **5 Werktagen** erfolgt die technische Bewertung und ein Entwurf des Korrekturpfads.
