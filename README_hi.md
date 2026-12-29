@@ -14,12 +14,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -115,7 +113,7 @@ sequenceDiagram
 | 7 | **API key का प्रबंधन** | पंजीकृत n8n keys प्रति-उपयोगकर्ता स्थानीय डेटा में रखी जाती हैं और API/UI प्रतिक्रियाओं में छिपाई जाती हैं। | keys बिना एन्क्रिप्शन रखी जाती हैं; उपयोगकर्ता डेटा डायरेक्टरी को SECURITY.md में बताए अनुसार सुरक्षित रखें। |
 | 8 | **इंटरफ़ेस** | परियोजना browser UI, REST API और CLI देती है; MCP companion अलग से बनाए रखा जाता है। | companion इस परियोजना के API का उपयोग करता है; ऊपर बताया गया स्थानीय/रिमोट व्यवहार नहीं बदलता। |
 | 9 | **विशेषाधिकार मॉडल** | एप्लिकेशन और Docker image को उन्नत विशेषाधिकारों के बिना चलाने के लिए बनाया गया है। | यह दस्तावेज़ीकृत रनटाइम कॉन्फ़िगरेशन का वर्णन है। |
-| 10 | **सुरक्षा-प्रतिक्रिया नीति** | SECURITY.md में 48 घंटों के भीतर शुरुआती जवाब और पाँच कारोबारी दिनों के भीतर प्राथमिकता-जाँच का वचन दिया गया है। | यह नीति का वचन है, रनटाइम गारंटी या 48 घंटों में पैच जारी करने का आश्वासन नहीं। |
+| 10 | **सुरक्षा-प्रतिक्रिया नीति** | SECURITY.md में 48 घंटों के भीतर शुरुआती जवाब और पाँच कारोबारी दिनों के भीतर प्राथमिकता-जाँच का लक्ष्य दिया गया है। | यह नीति का लक्ष्य है, रनटाइम गारंटी या 48 घंटों में पैच जारी करने का आश्वासन नहीं। |
 
 ---
 
@@ -142,9 +140,6 @@ n8n Workflow Manager उन तकनीकी टीमों, ऑपरेट�
 - **`[PERSONA-03]` सुरक्षा और अनुपालन अधिकारी**: वे टीमें जिन्हें स्थानीय SQLite वर्कफ़्लो-संस्करण और निर्णय इतिहास, प्रतिक्रियाओं में API keys को छिपाना, साथ में शामिल frontend सामग्री और बिना उन्नत विशेषाधिकार वाला रनटाइम चाहिए। SQLite इतिहास अपरिवर्तनीय या छेड़छाड़-रोधी नहीं है।
 - **`[PERSONA-04]` DevOps और साइट विश्वसनीयता इंजीनियर (SRE)**: वे टीमें जो REST API, सर्वर-विशिष्ट समन्वय और सहेजे गए संस्करणों से स्थानीय rollback का उपयोग करती हैं। आपदा-पुनर्प्राप्ति के लिए अलग बैकअप रखें; वर्कफ़्लो इतिहास बैकअप की गारंटी नहीं है।
 
-#### उच्च-इरादे वाले खोज शब्द और आसानी से खोजे जाने के संकेत
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -163,7 +158,7 @@ n8n Workflow Manager उन तकनीकी टीमों, ऑपरेट�
 | 7 | **API key का प्रबंधन** | पंजीकृत n8n keys प्रति-उपयोगकर्ता स्थानीय डेटा में रखी जाती हैं और API/UI प्रतिक्रियाओं में छिपाई जाती हैं। | keys बिना एन्क्रिप्शन रखी जाती हैं; उपयोगकर्ता डेटा डायरेक्टरी को SECURITY.md में बताए अनुसार सुरक्षित रखें। |
 | 8 | **इंटरफ़ेस** | परियोजना browser UI, REST API और CLI देती है; MCP companion अलग से बनाए रखा जाता है। | companion इस परियोजना के API का उपयोग करता है; ऊपर बताया गया स्थानीय/रिमोट व्यवहार नहीं बदलता। |
 | 9 | **विशेषाधिकार मॉडल** | एप्लिकेशन और Docker image को उन्नत विशेषाधिकारों के बिना चलाने के लिए बनाया गया है। | यह दस्तावेज़ीकृत रनटाइम कॉन्फ़िगरेशन का वर्णन है। |
-| 10 | **सुरक्षा-प्रतिक्रिया नीति** | SECURITY.md में 48 घंटों के भीतर शुरुआती जवाब और पाँच कारोबारी दिनों के भीतर प्राथमिकता-जाँच का वचन दिया गया है। | यह नीति का वचन है, रनटाइम गारंटी या 48 घंटों में पैच जारी करने का आश्वासन नहीं। |
+| 10 | **सुरक्षा-प्रतिक्रिया नीति** | SECURITY.md में 48 घंटों के भीतर शुरुआती जवाब और पाँच कारोबारी दिनों के भीतर प्राथमिकता-जाँच का लक्ष्य दिया गया है। | यह नीति का लक्ष्य है, रनटाइम गारंटी या 48 घंटों में पैच जारी करने का आश्वासन नहीं। |
 
 ---
 

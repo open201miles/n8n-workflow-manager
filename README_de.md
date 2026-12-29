@@ -15,12 +15,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20bestanden-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code-Stil: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architektur-local--first-blueviolet.svg)](#funktionen)
 [![Sicherheit: Non-Elevation](https://img.shields.io/badge/sicherheit-RunAsInvoker-success.svg)](SECURITY.md)
-[![Sicherheits-SLA: 48h](https://img.shields.io/badge/sicherheits--SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -116,7 +114,7 @@ sequenceDiagram
 | 7 | **Umgang mit API-Schlüsseln** | Registrierte n8n-Schlüssel liegen in lokalen Benutzerdaten und werden in API/UI-Antworten maskiert. | Schlüssel werden unverschlüsselt gespeichert; das Benutzerdatenverzeichnis ist wie in SECURITY.md beschrieben zu schützen. |
 | 8 | **Schnittstellen** | Das Projekt bietet Browser-UI, REST-API und CLI; ein MCP-Begleiter wird separat gepflegt. | Der Begleiter nutzt die API dieses Projekts und ändert das beschriebene Verhalten lokal/remote nicht. |
 | 9 | **Rechte** | Anwendung und Docker-Image sind für den Betrieb ohne erhöhte Rechte ausgelegt. | Dies beschreibt die dokumentierte Laufzeitkonfiguration. |
-| 10 | **Richtlinie zur Sicherheitsreaktion** | SECURITY.md sagt eine Erstreaktion innerhalb von 48 Stunden und eine Triage innerhalb von fünf Werktagen zu. | Richtlinienzusage, keine Laufzeitgarantie und keine Zusage für einen Patch innerhalb von 48 Stunden. |
+| 10 | **Richtlinie zur Sicherheitsreaktion** | SECURITY.md strebt eine Erstreaktion innerhalb von 48 Stunden und eine Triage innerhalb von fünf Werktagen an. | Richtlinienziel, keine Laufzeitgarantie und keine Zusage für einen Patch innerhalb von 48 Stunden. |
 
 ---
 
@@ -143,9 +141,6 @@ n8n Workflow Manager richtet sich an technische Teams, Betreiber und KI-Agenten,
 - **`[PERSONA-03]` Sicherheits- & Compliance-Beauftragte**: Teams, die eine lokale SQLite-Versions- und Entscheidungshistorie, maskierte API-Schlüssel in Antworten, lokal gebündelte Frontend-Assets und einen Betrieb ohne erhöhte Rechte benötigen. Die SQLite-Historie ist weder unveränderlich noch manipulationssicher.
 - **`[PERSONA-04]` DevOps & Site Reliability Engineers (SRE)**: Teams, die REST-API, serverbezogenen Sync und lokales Rollback aus gespeicherten Versionen nutzen. Für Notfallwiederherstellung sind unabhängige Backups nötig; die Workflow-Historie ist keine Backup-Garantie.
 
-#### High-Intent SEO-Suchphrasen & Auffindbarkeit
-- `lokaler n8n workflow manager`, `visueller n8n graph viewer`, `n8n multi-server synchronisation`, `entscheidungsbegründete workflow automation`, `n8n mcp server integration`, `local-first n8n rollback`, `vis.js n8n editor`, `fastapi n8n steuerung`, `offline n8n dokumentation export`
-
 ---
 
 <a id="vergleichsmatrix"></a>
@@ -164,7 +159,7 @@ Projektfähigkeiten und Grenzen. Diese Tabelle enthält keine unbelegten Verglei
 | 7 | **Umgang mit API-Schlüsseln** | Registrierte n8n-Schlüssel liegen in lokalen Benutzerdaten und werden in API/UI-Antworten maskiert. | Schlüssel werden unverschlüsselt gespeichert; das Benutzerdatenverzeichnis ist wie in SECURITY.md beschrieben zu schützen. |
 | 8 | **Schnittstellen** | Das Projekt bietet Browser-UI, REST-API und CLI; ein MCP-Begleiter wird separat gepflegt. | Der Begleiter nutzt die API dieses Projekts und ändert das beschriebene Verhalten lokal/remote nicht. |
 | 9 | **Rechte** | Anwendung und Docker-Image sind für den Betrieb ohne erhöhte Rechte ausgelegt. | Dies beschreibt die dokumentierte Laufzeitkonfiguration. |
-| 10 | **Richtlinie zur Sicherheitsreaktion** | SECURITY.md sagt eine Erstreaktion innerhalb von 48 Stunden und eine Triage innerhalb von fünf Werktagen zu. | Richtlinienzusage, keine Laufzeitgarantie und keine Zusage für einen Patch innerhalb von 48 Stunden. |
+| 10 | **Richtlinie zur Sicherheitsreaktion** | SECURITY.md strebt eine Erstreaktion innerhalb von 48 Stunden und eine Triage innerhalb von fünf Werktagen an. | Richtlinienziel, keine Laufzeitgarantie und keine Zusage für einen Patch innerhalb von 48 Stunden. |
 
 ---
 

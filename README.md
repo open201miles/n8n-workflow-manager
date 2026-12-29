@@ -14,12 +14,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Version: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Local-First](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![Security: Non-Elevation](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![Security SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![Ecosystem: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![Umbrella: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -115,7 +113,7 @@ sequenceDiagram
 | 7 | **API-key handling** | Registered n8n keys are kept in per-user local data and redacted in API/UI responses. | Keys are stored unencrypted; protect the user data directory as described in SECURITY.md. |
 | 8 | **Interfaces** | The project provides a browser UI, REST API, and CLI; an MCP companion is maintained separately. | The companion uses this project's API; it does not change the local/remote behavior described above. |
 | 9 | **Privilege model** | The application and Docker image are designed to run without elevated privileges. | This describes the documented runtime configuration. |
-| 10 | **Security response policy** | SECURITY.md commits to an initial response within 48 hours and triage within five business days. | This is a policy commitment, not a runtime guarantee or a promise to ship a patch within 48 hours. |
+| 10 | **Security response policy** | SECURITY.md aims for an initial response within 48 hours and triage within five business days. | This is a policy goal, not a runtime guarantee or a promise to ship a patch within 48 hours. |
 
 ---
 
@@ -142,9 +140,6 @@ n8n Workflow Manager is designed for technical teams, operators, and AI agents t
 - **`[PERSONA-03]` Security & Compliance Officers**: Teams that need local SQLite workflow-version and decision history, API-key redaction in responses, bundled frontend assets, and a non-elevated runtime. SQLite history is not immutable or tamper-proof.
 - **`[PERSONA-04]` DevOps & Site Reliability Engineers (SRE)**: Teams using the REST API, server-scoped sync, and local rollback from retained versions. Maintain independent backups for disaster recovery; workflow history is not a backup guarantee.
 
-#### High-Intent Discoverability & Search Keywords
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -163,7 +158,7 @@ Project capabilities and boundaries. This table makes no comparative claims abou
 | 7 | **API-key handling** | Registered n8n keys are kept in per-user local data and redacted in API/UI responses. | Keys are stored unencrypted; protect the user data directory as described in SECURITY.md. |
 | 8 | **Interfaces** | The project provides a browser UI, REST API, and CLI; an MCP companion is maintained separately. | The companion uses this project's API; it does not change the local/remote behavior described above. |
 | 9 | **Privilege model** | The application and Docker image are designed to run without elevated privileges. | This describes the documented runtime configuration. |
-| 10 | **Security response policy** | SECURITY.md commits to an initial response within 48 hours and triage within five business days. | This is a policy commitment, not a runtime guarantee or a promise to ship a patch within 48 hours. |
+| 10 | **Security response policy** | SECURITY.md aims for an initial response within 48 hours and triage within five business days. | This is a policy goal, not a runtime guarantee or a promise to ship a patch within 48 hours. |
 
 ---
 

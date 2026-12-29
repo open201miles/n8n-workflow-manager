@@ -13,12 +13,10 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![バージョン: 0.2.6](https://img.shields.io/badge/version-0.2.6-blue.svg)](pyproject.toml)
 [![ライセンス: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Pytest](https://img.shields.io/badge/pytest-219%20passed-brightgreen.svg)](tests)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com/)
 [![コードスタイル: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![ローカル優先](https://img.shields.io/badge/architecture-local--first-blueviolet.svg)](#what-it-does)
 [![セキュリティ: 権限昇格なし](https://img.shields.io/badge/security-RunAsInvoker-success.svg)](SECURITY.md)
-[![セキュリティ対応 SLA: 48h](https://img.shields.io/badge/security%20SLA-48h-informational.svg)](SECURITY.md)
 [![エコシステム: ellmos-ai](https://img.shields.io/badge/Ecosystem-ellmos--ai-blue.svg)](https://github.com/ellmos-ai)
 [![アンブレラ組織: open-bricks](https://img.shields.io/badge/Umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
 [![LLM対応](https://img.shields.io/badge/LLM--Ready-llms.txt-success.svg)](llms.txt)
@@ -116,7 +114,7 @@ sequenceDiagram
 | 7 | **API キーの取り扱い** | 登録した n8n キーはユーザーごとのローカルデータに保存し、API/UI の応答ではマスキングします。 | キーは暗号化されずに保存されます。SECURITY.md の説明に従い、ユーザーデータディレクトリを保護してください。 |
 | 8 | **インターフェース** | ブラウザー UI、REST API、CLI を提供します。MCP コンパニオンは別プロジェクトとして保守されています。 | コンパニオンはこのプロジェクトの API を使います。上記のローカル・リモート間の動作は変わりません。 |
 | 9 | **権限モデル** | アプリケーションと Docker イメージは、権限を昇格せずに動かす設計です。 | ここで述べているのは、文書化されている実行時設定です。 |
-| 10 | **セキュリティ対応方針** | SECURITY.md は、48 時間以内の初回応答と、5 営業日以内のトリアージを約束しています。 | 方針上の約束であり、実行時の保証や、48 時間以内にパッチをリリースする約束ではありません。 |
+| 10 | **セキュリティ対応方針** | SECURITY.md は、48 時間以内の初回応答と、5 営業日以内のトリアージを目標としています。 | 方針上の目標であり、実行時の保証や、48 時間以内にパッチをリリースする約束ではありません。 |
 
 ---
 
@@ -143,9 +141,6 @@ n8n Workflow Manager は、ローカルの判断記録とバージョン履歴�
 - **`[PERSONA-03]` セキュリティ・コンプライアンス担当者**: ローカルの SQLite によるワークフローバージョンと判断の履歴、応答時の API キーマスキング、同梱フロントエンドアセット、権限を昇格しない実行を必要とするチーム。SQLite の履歴は不変でも改ざん不能でもありません。
 - **`[PERSONA-04]` DevOps とサイト信頼性エンジニア（SRE）**: REST API、サーバーごとの同期、保持されたバージョンからのローカルロールバックを利用するチーム。災害復旧には別途バックアップを用意してください。ワークフロー履歴はバックアップを保証するものではありません。
 
-#### 検索意図の高いキーワード
-- `local n8n workflow manager`, `visual n8n graph viewer`, `n8n multi-server sync`, `decision-tracked workflow automation`, `n8n-manager-mcp companion`, `local-first workflow rollback`, `vis.js n8n editor`, `fastapi n8n controller`, `offline n8n documentation export`
-
 ---
 
 <a id="comparison-matrix"></a>
@@ -164,7 +159,7 @@ n8n Workflow Manager は、ローカルの判断記録とバージョン履歴�
 | 7 | **API キーの取り扱い** | 登録した n8n キーはユーザーごとのローカルデータに保存し、API/UI の応答ではマスキングします。 | キーは暗号化されずに保存されます。SECURITY.md の説明に従い、ユーザーデータディレクトリを保護してください。 |
 | 8 | **インターフェース** | ブラウザー UI、REST API、CLI を提供します。MCP コンパニオンは別プロジェクトとして保守されています。 | コンパニオンはこのプロジェクトの API を使います。上記のローカル・リモート間の動作は変わりません。 |
 | 9 | **権限モデル** | アプリケーションと Docker イメージは、権限を昇格せずに動かす設計です。 | ここで述べているのは、文書化されている実行時設定です。 |
-| 10 | **セキュリティ対応方針** | SECURITY.md は、48 時間以内の初回応答と、5 営業日以内のトリアージを約束しています。 | 方針上の約束であり、実行時の保証や、48 時間以内にパッチをリリースする約束ではありません。 |
+| 10 | **セキュリティ対応方針** | SECURITY.md は、48 時間以内の初回応答と、5 営業日以内のトリアージを目標としています。 | 方針上の目標であり、実行時の保証や、48 時間以内にパッチをリリースする約束ではありません。 |
 
 ---
 
